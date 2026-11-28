@@ -47,6 +47,7 @@ public class InventoryManager : MonoBehaviour
         {
             items.Add(UnityEngine.Random.Range(0, 2));
         }*/
+        items.Add(2);
         invContainer.SetActive(false);
         loadoutContainer.SetActive(false);
         allItems = JsonUtility.FromJson<InventoryItems>(langFiles[sm.language].text);

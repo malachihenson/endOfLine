@@ -49,7 +49,8 @@ public class MenuManager : MonoBehaviour
             slot1 = -1,
             slot2 = -1,
             slot3 = -1,
-            slot4 = -1
+            slot4 = -1,
+            completedEvents = new List<int>(),
         });
         File.WriteAllText(Application.persistentDataPath + "/save1.save", json);
         StartCoroutine(NewAnim());
@@ -103,5 +104,6 @@ public class MenuManager : MonoBehaviour
         public int slot2;
         public int slot3;
         public int slot4;
+        public List<int> completedEvents;
     }
 }

@@ -13,12 +13,16 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private Animator playerAnim;
     [SerializeField] private InventoryManager im;
     [SerializeField] private CopyWord cw;
+    [SerializeField] private EventManager em;
+    [SerializeField] private DialogRenderer dr;
     private InputAction moveAction;
     private InputAction sprintAction;
     private int inRadius = 0;
     private NPCController currNPC;
+    private GameObject currObj;
     private float realSpeed;
     private bool autoSprint;
+    private bool attemptSuccess;
     private float isSprinting;
     void Start()
     {
@@ -83,7 +87,21 @@ public class PlayerMove : MonoBehaviour
         switch(inRadius)
         {
             case 1:
+                PrepareDBox();
                 currNPC.Activate();
+                break;
+            case 2:
+                PrepareDBox();
+                if(im.items.Contains(currObj.GetComponent<KeyWall>().keyID))
+                {
+                    im.items.Remove(currObj.GetComponent<KeyWall>().keyID);
+                    attemptSuccess = true;
+                    dr.RenderText(2, true);
+                } else
+                {
+                    attemptSuccess = false;
+                    dr.RenderText(3, true);
+                }
                 break;
         }
     }
@@ -93,7 +111,19 @@ public class PlayerMove : MonoBehaviour
         switch(context)
         {
             case 1:
-                currNPC.Advance();
+                switch(inRadius)
+                {
+                    case 1:
+                        currNPC.Advance();
+                        break;
+                    case 2:
+                        if(attemptSuccess)
+                        {
+                            em.TriggerEvent(currObj.GetComponent<KeyWall>().eventID);
+                        }
+                        ExitDBox();
+                        break;
+                }
                 break;
             case 3:
                 cw.SubmitWord();
@@ -149,16 +179,22 @@ public class PlayerMove : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.CompareTag("NPC"))
+        switch(other.gameObject.tag)
         {
-            inRadius = 1;
-            currNPC = other.gameObject.GetComponent<NPCController>();
-            currNPC.ToggleTooltip(true);
+            case "NPC":
+                inRadius = 1;
+                currNPC = other.gameObject.GetComponent<NPCController>();
+                currNPC.ToggleTooltip(true);
+                break;
+            case "KeyWall":
+                inRadius = 2;
+                currObj = other.gameObject;
+                break;
         }
     }
     private void OnTriggerExit2D(Collider2D other)
     {
-        if(currNPC)
+        if(inRadius == 1)
         {
             currNPC.ToggleTooltip(false);
         }
@@ -168,5 +204,17 @@ public class PlayerMove : MonoBehaviour
     public void BattleReturn()
     {
         pi.SwitchCurrentActionMap("Player");
+    }
+    public void PrepareDBox()
+    {
+        dr.ToggleBox(true);
+        pi.SwitchCurrentActionMap("UI");
+        context = 1;
+    }
+    public void ExitDBox()
+    {
+        dr.ToggleBox(false);
+        pi.SwitchCurrentActionMap("Player");
+        context = 0;
     }
 }

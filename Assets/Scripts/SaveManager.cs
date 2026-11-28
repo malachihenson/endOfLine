@@ -8,6 +8,7 @@ public class SaveManager : MonoBehaviour
     [SerializeField] private PlayerMove pm;
     [SerializeField] private InventoryManager im;
     [SerializeField] private GameObject saveIcon;
+    [SerializeField] private EventManager em;
     //this will stay 0 unless I decide to add multiple save slots (currently not planned)
     private int thisSave = 0;
     void Awake()
@@ -35,6 +36,7 @@ public class SaveManager : MonoBehaviour
             slot2 = im.slot2,
             slot3 = im.slot3,
             slot4 = im.slot4,
+            completedEvents = em.completedEvents,
         });
         File.WriteAllText(Application.persistentDataPath + "/save" + (currentSave + 1).ToString() + ".save", json);
         Debug.Log("Game saved!");
@@ -51,6 +53,7 @@ public class SaveManager : MonoBehaviour
         im.slot2 = saveObject.slot2;
         im.slot3 = saveObject.slot3;
         im.slot4 = saveObject.slot4;
+        em.completedEvents = saveObject.completedEvents;
     }
     public void AutoSave()
     {
@@ -70,6 +73,7 @@ public class SaveManager : MonoBehaviour
         public int slot2;
         public int slot3;
         public int slot4;
+        public List<int> completedEvents;
     }
     IEnumerator SaveAnim()
     {

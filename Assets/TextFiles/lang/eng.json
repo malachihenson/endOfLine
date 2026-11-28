@@ -13,9 +13,15 @@
             "speed": 0.02
         },
         {
-            "name": "",
-            "text": "",
-            "portrait": 0,
+            "name": "key_wall_success",
+            "text": "You take out your key, and it fits perfectly into the lock. The wall disappears.",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "key_wall_failure",
+            "text": "You don't have a key that fits this lock.",
+            "portrait": -1,
             "speed": 0.02
         }
     ],
@@ -31,6 +37,12 @@
             "description": "A second banana. For even more secret testing purposes.",
             "type": 1,
             "id": 1
+        },
+        {
+            "name": "Key",
+            "description": "A normal key. It unlocks most things.",
+            "type": 1,
+            "id": 2
         }
     ]
 }

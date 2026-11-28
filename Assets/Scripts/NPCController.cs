@@ -33,9 +33,6 @@ public class NPCController : MonoBehaviour
         tooltip.GetComponent<Animator>().SetBool("InRadius", false);
         currentEvent = 0;
         inBattle = false;
-        pi.SwitchCurrentActionMap("UI");
-        pm.context = 1;
-        dr.ToggleBox(true);
         currentLine = startingLine;
         CheckEvent();
         dr.RenderText(currentLine, false);
@@ -56,12 +53,7 @@ public class NPCController : MonoBehaviour
             currentLine++;
         } else
         {
-            dr.ToggleBox(false);
-            if(!inBattle)
-            {
-                pi.SwitchCurrentActionMap("Player");
-            }
-            pm.context = 0;
+            pm.ExitDBox();
         }
     }
     private void CheckEvent()

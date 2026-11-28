@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 
 public class DialogRenderer : MonoBehaviour
@@ -34,7 +35,14 @@ public class DialogRenderer : MonoBehaviour
             nextIndicator.SetActive(true);
         }
         textToRender = JsonLines.lines[idToRender].text;
-        portraitBox.sprite = portraits[JsonLines.lines[idToRender].portrait];
+        if(JsonLines.lines[idToRender].portrait == -1)
+        {
+            portraitBox.gameObject.SetActive(false);
+        } else
+        {
+            portraitBox.gameObject.SetActive(true);
+            portraitBox.sprite = portraits[JsonLines.lines[idToRender].portrait];
+        }
         dialogText.text = "";
         currentChar = 0;
         InvokeRepeating("RenderChar", 0.1f, JsonLines.lines[idToRender].speed);
