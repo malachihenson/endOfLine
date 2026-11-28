@@ -21,7 +21,7 @@ public class NPCController : MonoBehaviour
     {
         if(hasTooltip)
         {
-            tooltip.SetActive(false);
+            //tooltip.SetActive(false);
         }
     }
     void Update()
@@ -30,6 +30,7 @@ public class NPCController : MonoBehaviour
     }
     public void Activate()
     {
+        tooltip.GetComponent<Animator>().SetBool("InRadius", false);
         currentEvent = 0;
         inBattle = false;
         pi.SwitchCurrentActionMap("UI");
@@ -88,10 +89,12 @@ public class NPCController : MonoBehaviour
         {
             if(state)
             {
-                tooltip.SetActive(true);
+                //tooltip.SetActive(true);
+                tooltip.GetComponent<Animator>().SetBool("InRadius", true);
             } else
             {
-                tooltip.SetActive(false);
+                tooltip.GetComponent<Animator>().SetBool("InRadius", false);
+                //tooltip.SetActive(false);
             }
         }
     }

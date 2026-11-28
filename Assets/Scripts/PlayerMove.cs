@@ -11,6 +11,7 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private SettingsManager sm;
     [SerializeField] private Animator playerAnim;
     [SerializeField] private InventoryManager im;
+    [SerializeField] private CopyWord cw;
     private InputAction moveAction;
     private InputAction sprintAction;
     private int inRadius = 0;
@@ -87,13 +88,14 @@ public class PlayerMove : MonoBehaviour
     }
     public void Submit(InputAction.CallbackContext InputContext)
     {
-        //add context for submitting text in battle soon please
         if(!InputContext.performed) return;
         switch(context)
         {
             case 1:
-                //dialog box
                 currNPC.Advance();
+                break;
+            case 3:
+                cw.SubmitWord();
                 break;
             case 4:
                 im.SelectItem();
@@ -146,7 +148,6 @@ public class PlayerMove : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // show interact tooltip here eventually
         if(other.gameObject.CompareTag("NPC"))
         {
             inRadius = 1;

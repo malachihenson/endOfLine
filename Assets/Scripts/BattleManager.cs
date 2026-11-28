@@ -13,6 +13,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI rewardText;
     [SerializeField] private TextMeshProUGUI pushText;
     [SerializeField] private TextMeshProUGUI buildText;
+    [SerializeField] private TextMeshProUGUI enemyNameText;
     [SerializeField] private GameObject startHint;
     [SerializeField] private GameObject content;
     [SerializeField] private GameObject topBar;
@@ -37,6 +38,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private LossManager lm;
     [SerializeField] private PlayerMove pm;
     [SerializeField] private DiffButtons db;
+    [SerializeField] private SaveManager sm;
     private bool selectedDifficulty = false;
     private bool gameOver = false;
     public int tokenDifficulty = -1;
@@ -141,6 +143,7 @@ public class BattleManager : MonoBehaviour
         challengesSolved = 0;
         //PLEASE REMOVE THIS LATER WHEN ENEMY JSON FILE IS ADDED
         enemyName = "PinchBot";
+        enemyNameText.text = enemyName;
         battleStartTime = Time.time;
         pushTimes = 0;
         buildTimes = 0;
@@ -187,6 +190,7 @@ public class BattleManager : MonoBehaviour
             challenges[prevChallengeID].SetActive(false);
         }
         challenges[currentChallenge].SetActive(true);
+        pm.context = 2;
         switch(currentChallenge)
         {
             case 0:
@@ -206,6 +210,7 @@ public class BattleManager : MonoBehaviour
                 break;
             case 5:
                 taskText.text = "task = \"copy_the_word\";";
+                pm.context = 3;
                 break;
         }
         prevChallengeID = currentChallenge;
@@ -269,7 +274,7 @@ public class BattleManager : MonoBehaviour
     }
     IEnumerator StartAttack()
     {
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(5);
         SyncVectors();
         AVController.BeginPath();
         DVController.BeginPath();
@@ -349,6 +354,7 @@ public class BattleManager : MonoBehaviour
         yield return new WaitForSeconds(1.4f);
         globalFade.SetActive(false);
         pm.BattleReturn();
+        sm.AutoSave();
     }
     IEnumerator IncreaseCost(int type)
     {

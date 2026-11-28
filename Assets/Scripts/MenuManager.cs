@@ -11,14 +11,17 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject main;
     [SerializeField] private GameObject loader;
     [SerializeField] private GameObject warning;
+    [SerializeField] private GameObject settings;
     [SerializeField] private Animator mainAnim;
     private int introStage = 0;
     void Start()
     {
+        mainAnim.ResetTrigger("FadeOut");
         attrib.SetActive(true);
         main.SetActive(false);
         loader.SetActive(false);
         warning.SetActive(false);
+        settings.SetActive(false);
     }
     void Update()
     {
@@ -53,26 +56,42 @@ public class MenuManager : MonoBehaviour
     }
     public void OpenSettings()
     {
-        
+        StartCoroutine(SettingsAnim());
+    }
+    public void ReturnToMenu()
+    {
+        settings.SetActive(false);
+        mainAnim.ResetTrigger("FadeOut");
+        main.SetActive(true);
     }
     IEnumerator LoadAnim()
     {
         mainAnim.SetTrigger("FadeOut");
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(0.583f);
         main.SetActive(false);
+        yield return new WaitForSeconds(0.5f);
         loader.SetActive(true);
         SceneManager.LoadScene("MainGame");
     }
     IEnumerator NewAnim()
     {
         mainAnim.SetTrigger("FadeOut");
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(0.583f);
         main.SetActive(false);
+        yield return new WaitForSeconds(2.5f);
         warning.SetActive(true);
         yield return new WaitForSeconds(6);
         warning.SetActive(false);
         loader.SetActive(true);
         SceneManager.LoadScene("MainGame");
+    }
+    IEnumerator SettingsAnim()
+    {
+        mainAnim.SetTrigger("FadeOut");
+        yield return new WaitForSeconds(0.583f);
+        main.SetActive(false);
+        yield return new WaitForSeconds(1);
+        settings.SetActive(true);
     }
     public class SaveObject
     {

@@ -40,6 +40,7 @@ public class InventoryManager : MonoBehaviour
     private int valueToLoad;
     private int slotToSwitch;
     private int prevItemType;
+    private bool canRemove;
     void Start()
     {
         /*for(int i=0; i<16; i++)
@@ -48,7 +49,6 @@ public class InventoryManager : MonoBehaviour
         }*/
         invContainer.SetActive(false);
         loadoutContainer.SetActive(false);
-        //eventually pull items + loadout from save here
         allItems = JsonUtility.FromJson<InventoryItems>(langFiles[sm.language].text);
     }
     void Update()
@@ -78,6 +78,10 @@ public class InventoryManager : MonoBehaviour
             } else
             {
                 invSelector.SetActive(false);
+                loadSelector.SetActive(true);
+                loadoutPos = 0;
+                selectorState = 4;
+                LoadDescription();
             }
         } else
         {
@@ -172,41 +176,70 @@ public class InventoryManager : MonoBehaviour
                 invSelector.GetComponent<RectTransform>().anchoredPosition = new Vector2(-11, 78 - (12.5f * selectorPos));
                 break;
             case 2:
+            case 4:
+                canRemove = true;
                 if(invCount < 16)
                 {
                     switch(loadoutPos)
                     {
                         case 0:
-                            items.Add(slot1);
-                            slot1 = slot2;
-                            slot2 = slot3;
-                            slot3 = slot4;
-                            slot4 = -1;
+                            if(slot1 != -1)
+                            {
+                                items.Add(slot1);
+                                slot1 = slot2;
+                                slot2 = slot3;
+                                slot3 = slot4;
+                                slot4 = -1;
+                            } else
+                            {
+                                canRemove = false;
+                            }
                             break;
                         case 1:
-                            items.Add(slot2);
-                            slot2 = slot3;
-                            slot3 = slot4;
-                            slot4 = -1;
+                            if(slot2 != -1)
+                            {
+                                items.Add(slot2);
+                                slot2 = slot3;
+                                slot3 = slot4;
+                                slot4 = -1;
+                            } else
+                            {
+                                canRemove = false;
+                            }
                             break;
                         case 2:
-                            items.Add(slot3);
-                            slot3 = slot4;
-                            slot4 = -1;
+                            if(slot3 != -1)
+                            {
+                                items.Add(slot3);
+                                slot3 = slot4;
+                                slot4 = -1;
+                            } else
+                            {
+                                canRemove = false;
+                            }
                             break;
                         case 3:
-                            items.Add(slot4);
-                            slot4 = -1;
+                            if(slot4 != -1)
+                            {
+                                items.Add(slot4);
+                                slot4 = -1;
+                            } else
+                            {
+                                canRemove = false;
+                            }
                             break;
                     }
-                    slotsTaken--;
-                    UpdateList();
-                    UpdateSlots();
-                    selectorState = 0;
-                    loadSelector.SetActive(false);
-                    invSelector.SetActive(true);
-                    selectorPos = invCount - 1;
-                    invSelector.GetComponent<RectTransform>().anchoredPosition = new Vector2(-11, 78 - (selectorPos * 12.5f));
+                    if(canRemove)
+                    {
+                        slotsTaken--;
+                        UpdateList();
+                        UpdateSlots();
+                        selectorState = 0;
+                        loadSelector.SetActive(false);
+                        invSelector.SetActive(true);
+                        selectorPos = invCount - 1;
+                        invSelector.GetComponent<RectTransform>().anchoredPosition = new Vector2(-11, 78 - (selectorPos * 12.5f));
+                    }
                 } else
                 {
                     //add text saying inventory full eventually
@@ -380,6 +413,7 @@ public class InventoryManager : MonoBehaviour
                 LoadDescription();
                 break;
             case 3:
+            case 4:
                 switch(loadoutPos)
                 {
                     case 0:
@@ -443,6 +477,10 @@ public class InventoryManager : MonoBehaviour
                         }
                         break;
                 }
+                if(selectorState == 4)
+                {
+                    LoadDescription();
+                }
                 break;
         }
     }
@@ -459,7 +497,7 @@ public class InventoryManager : MonoBehaviour
     }
     private void LoadDescription()
     {
-        if(selectorState == 2)
+        if(selectorState == 2 || selectorState == 4)
         {
             switch(loadoutPos)
             {

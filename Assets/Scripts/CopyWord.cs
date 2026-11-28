@@ -51,7 +51,7 @@ public class CopyWord : MonoBehaviour
                     correctWord = tenLetters[Random.Range(0, tenLetters.Length)];
                 } else
                 {
-                    correctWord = tenLetters[Random.Range(0, tenLetters.Length)];
+                    correctWord = elevenLetters[Random.Range(0, elevenLetters.Length)];
                 }
                 break;
         }

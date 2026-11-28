@@ -54,8 +54,11 @@ public class SaveManager : MonoBehaviour
     }
     public void AutoSave()
     {
-        StartCoroutine(SaveAnim());
-        SaveGame(thisSave);
+        if(pm.context != 3 && pm.context != 4)
+        {
+            StartCoroutine(SaveAnim());
+            SaveGame(thisSave);
+        }
     }
     public class SaveObject
     {
