@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 //this was originally only going to include the movement code, but oh well. Renaming it now would break things in way too many places :P
@@ -157,7 +158,10 @@ public class PlayerMove : MonoBehaviour
     }
     private void OnTriggerExit2D(Collider2D other)
     {
-        currNPC.ToggleTooltip(false);
+        if(currNPC)
+        {
+            currNPC.ToggleTooltip(false);
+        }
         //maybe this could case errors in the future? check back here if problems with multiple collisions
         inRadius = 0;
     }
