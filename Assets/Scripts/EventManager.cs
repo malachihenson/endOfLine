@@ -7,9 +7,12 @@ public class EventManager : MonoBehaviour
     [SerializeField] private KeyWall[] KeyWalls;
     void Start()
     {
-        for(int i=0; i<completedEvents.Count; i++)
+        if(completedEvents.Count > 0)
         {
-            TriggerEvent(completedEvents[i]);
+            for(int i=0; i<completedEvents.Count; i++)
+            {
+                TriggerEvent(completedEvents[i]);
+            }
         }
     }
     void Update()
@@ -23,15 +26,21 @@ public class EventManager : MonoBehaviour
     */
     public void TriggerEvent(int eventID)
     {
+        //this code taught me firsthand what a memory leak is :P
         switch(eventID)
         {
             case 0:
                 KeyWalls[0].gameObject.SetActive(false);
-                completedEvents.Add(0);
+                if(!completedEvents.Contains(0)) {
+                    completedEvents.Add(0);
+                }
                 break;
             case 1:
                 KeyWalls[1].gameObject.SetActive(false);
-                completedEvents.Add(1);
+                if(!completedEvents.Contains(1))
+                {
+                    completedEvents.Add(1);
+                }
                 break;
         }
     }

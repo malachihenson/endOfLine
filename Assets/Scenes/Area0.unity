@@ -6978,6 +6978,7 @@ MonoBehaviour:
   pm: {fileID: 607607612}
   db: {fileID: 392956001}
   sm: {fileID: 2051852965}
+  encounterTable: {fileID: 4900000, guid: 4fb7630d6d8b02b4c9679114a0a1abf1, type: 3}
   outcome: 0
   tokenDifficulty: -1
   tokensEarned: 0
@@ -224659,6 +224660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   language: 0
   autoSprint: 0
+  allParticles: []
 --- !u!4 &864785672
 Transform:
   m_ObjectHideFlags: 0
@@ -230469,7 +230471,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1369743111
 RectTransform:
   m_ObjectHideFlags: 0
@@ -233208,7 +233210,7 @@ GameObject:
   - component: {fileID: 1618000448}
   - component: {fileID: 1618000451}
   m_Layer: 0
-  m_Name: TestNPC1
+  m_Name: TutorialNPC
   m_TagString: NPC
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -233357,7 +233359,7 @@ MonoBehaviour:
   startingLines: 040000001a0000001d00000021000000
   endingLines: 1a0000001d0000002100000022000000
   eventLines: 1a0000001c0000001d0000001f0000002100000022000000
-  eventLineTypes: 010000000200000003000000020000000300000004000000
+  eventLineTypes: 000000000200000003000000020000000300000004000000
   eventData: 000000001900000002000000190000000100000001000000
   stageEventNums: 01000000020000000200000001000000
   tooltip: {fileID: 1764211610}

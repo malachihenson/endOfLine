@@ -1,0 +1,10 @@
+{
+    "encounters": [
+        {
+            "name": "REPLACE",
+            "bricks": 15,
+            "speed": 8,
+            "setback": 60
+        }
+    ]
+}

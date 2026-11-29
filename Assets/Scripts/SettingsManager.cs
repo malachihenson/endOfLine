@@ -8,12 +8,20 @@ public class SettingsManager : MonoBehaviour
     public bool autoSprint;
     private string settingsPath;
     private SettingsObject settingsObject = new SettingsObject();
+    [SerializeField] private ParticleSystem[] allParticles;
     void Awake()
     {
         settingsPath = Application.persistentDataPath + "/settings.save";
         string json = File.ReadAllText(settingsPath);
         settingsObject = JsonUtility.FromJson<SettingsObject>(json);
         autoSprint = settingsObject.autoSprint;
+        if(!settingsObject.particles)
+        {
+            for(int i=0; i<allParticles.Length; i++)
+            {
+                allParticles[i].Stop();
+            }
+        }
     }
     void Start()
     {
@@ -25,7 +33,7 @@ public class SettingsManager : MonoBehaviour
     }
     public class SettingsObject
     {
-        public bool fullScreen;
+        public int fullScreen;
         public bool vSync;
         public bool postProc;
         public bool crt;

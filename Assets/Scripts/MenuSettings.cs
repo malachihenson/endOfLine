@@ -1,12 +1,16 @@
 using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class MenuSettings : MonoBehaviour
 {
     [SerializeField] private MenuManager mm;
     [SerializeField] private Toggle[] toggles;
     [SerializeField] private Slider[] sliders;
+    [SerializeField] private int[] swapStates;
+    [SerializeField] private TextMeshProUGUI[] swapLabels;
+    [SerializeField] private GameObject menuParticles;
     private SettingsObject currentSettings = new SettingsObject();
     private string settingsPath;
     void Start()
@@ -31,22 +35,22 @@ public class MenuSettings : MonoBehaviour
         switch(id)
         {
             case 0:
-                currentSettings.fullScreen = toggles[0].isOn;
+                currentSettings.fullScreen = swapStates[0];
                 break;
             case 1:
-                currentSettings.vSync = toggles[1].isOn;
+                currentSettings.vSync = toggles[0].isOn;
                 break;
             case 2:
-                currentSettings.postProc = toggles[2].isOn;
+                currentSettings.postProc = toggles[1].isOn;
                 break;
             case 3:
-                currentSettings.crt = toggles[3].isOn;
+                currentSettings.crt = toggles[2].isOn;
                 break;
             case 4:
-                currentSettings.particles = toggles[4].isOn;
+                currentSettings.particles = toggles[3].isOn;
                 break;
             case 5:
-                currentSettings.autoSprint = toggles[5].isOn;
+                currentSettings.autoSprint = toggles[4].isOn;
                 break;
             case 6:
                 currentSettings.masterVolume = sliders[0].value;
@@ -56,6 +60,47 @@ public class MenuSettings : MonoBehaviour
                 break;
             case 8:
                 currentSettings.sfxVolume = sliders[2].value;
+                break;
+        }
+        SyncSettings();
+    }
+    public void UpdateCycle(bool dir)
+    {
+        switch(0)
+        {
+            case 0:
+                if(dir)
+                {
+                    if(swapStates[0] == 2)
+                    {
+                        swapStates[0] = 0;
+                    } else
+                    {
+                        swapStates[0]++;
+                    }
+                } else
+                {
+                    if(swapStates[0] == 0)
+                    {
+                        swapStates[0] = 2;
+                    } else
+                    {
+                        swapStates[0]--;
+                    }
+                }
+                switch(swapStates[0])
+                {
+                    case 0:
+                        swapLabels[0].text = "Borderless";
+                        break;
+                    case 1:
+                        swapLabels[0].text = "Maximized";
+                        break;
+                    case 2:
+                        swapLabels[0].text = "Windowed";
+                        break;
+                }
+                UpdateSetting(0);
                 break;
         }
     }
@@ -70,7 +115,9 @@ public class MenuSettings : MonoBehaviour
     }
     public void ResetToDefault()
     {
-        currentSettings.fullScreen = true;
+        currentSettings.fullScreen = 0;
+        swapStates[0] = 0;
+        swapLabels[0].text = "Borderless";
         currentSettings.vSync = true;
         currentSettings.postProc = true;
         currentSettings.crt = true;
@@ -84,19 +131,42 @@ public class MenuSettings : MonoBehaviour
     }
     public void SyncSettings()
     {
-        toggles[0].isOn = currentSettings.fullScreen;
-        toggles[1].isOn = currentSettings.vSync;
-        toggles[2].isOn = currentSettings.postProc;
-        toggles[3].isOn = currentSettings.crt;
-        toggles[4].isOn = currentSettings.particles;
-        toggles[5].isOn = currentSettings.autoSprint;
+        swapStates[0] = currentSettings.fullScreen;
+        toggles[0].isOn = currentSettings.vSync;
+        toggles[1].isOn = currentSettings.postProc;
+        toggles[2].isOn = currentSettings.crt;
+        toggles[3].isOn = currentSettings.particles;
+        toggles[4].isOn = currentSettings.autoSprint;
         sliders[0].value = currentSettings.masterVolume;
         sliders[1].value = currentSettings.musicVolume;
         sliders[2].value = currentSettings.sfxVolume;
+        switch(currentSettings.fullScreen)
+        {
+            case 0:
+                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+                swapLabels[0].text = "Borderless";
+                break;
+            case 1:
+                Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
+                swapLabels[0].text = "Maximized";
+                break;
+            case 2:
+                Screen.fullScreenMode = FullScreenMode.Windowed;
+                swapLabels[0].text = "Windowed";
+                break;
+        }
+        if(currentSettings.vSync)
+        {
+            QualitySettings.vSyncCount = 1;
+        } else
+        {
+            QualitySettings.vSyncCount = 0;
+        }
+        menuParticles.SetActive(currentSettings.particles);
     }
     public class SettingsObject
     {
-        public bool fullScreen;
+        public int fullScreen;
         public bool vSync;
         public bool postProc;
         public bool crt;

@@ -41,6 +41,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private PlayerMove pm;
     [SerializeField] private DiffButtons db;
     [SerializeField] private SaveManager sm;
+    [SerializeField] private TextAsset encounterTable;
     private bool selectedDifficulty = false;
     private bool gameOver = false;
     public bool outcome;
@@ -52,7 +53,7 @@ public class BattleManager : MonoBehaviour
     private int pushTimes = 0;
     private int buildTimes = 0;
     private int AVSpeed = 5;
-    private int DVSpeed = 50;
+    private int DVSpeed = 8;
     private int clumpSize = 2;
     private int clumpNum = 0;
     private int challengeValue = 0;
@@ -67,9 +68,12 @@ public class BattleManager : MonoBehaviour
     private double attackPercent = 0;
     private double defensePercent = 0;
     public string enemyName;
+    private AllEncounters allEncounters;
+    private Encounter currentEncounter;
     void Start()
     {
         battleContainer.SetActive(false);
+        allEncounters = JsonUtility.FromJson<AllEncounters>(encounterTable.text);
     }
     void Update()
     {
@@ -114,7 +118,7 @@ public class BattleManager : MonoBehaviour
             buildButton.enabled = true;
         }
     }
-    public void StartBattle(bool tutorial)
+    public void StartBattle(bool tutorial, int id)
     {
         //eventually animate intro, for now we will have intrusive popup
         gameOver = false;
@@ -132,8 +136,6 @@ public class BattleManager : MonoBehaviour
         }
         attackVector.localPosition = new Vector3(0, -100, 0);
         defenseVector.localPosition = new Vector3(0, 100, 0);
-        attackSpawner.SpawnBrick(7);
-        defenseSpawner.SpawnBrick(7);
         barLeft.ResetTrigger("Win");
         barRight.ResetTrigger("Win");
         endAnim.ResetTrigger("Win");
@@ -144,9 +146,14 @@ public class BattleManager : MonoBehaviour
         tokens = startingTokenAmount;
         UpdateCostText();
         challengesSolved = 0;
-        //PLEASE REMOVE THIS LATER WHEN ENEMY JSON FILE IS ADDED
-        enemyName = "PinchBot";
+
+        currentEncounter = allEncounters.encounters[id];
+        attackSpawner.SpawnBrick(currentEncounter.bricks);
+        defenseSpawner.SpawnBrick(7);
+        enemyName = currentEncounter.name;
+        DVSpeed = currentEncounter.speed;
         enemyNameText.text = enemyName;
+        DVController.setback = currentEncounter.setback;
         pushTimes = 0;
         buildTimes = 0;
         if(tutorial)
@@ -321,6 +328,7 @@ public class BattleManager : MonoBehaviour
         DVController.EndPath();
         content.SetActive(false);
         topBar.SetActive(false);
+        startHint.SetActive(false);
         attackSpawner.EndGame();
         defenseSpawner.EndGame();
         AVController.EndGame();
@@ -404,5 +412,18 @@ public class BattleManager : MonoBehaviour
             buildCost = (int)Math.Floor(Math.Exp((buildTimes + 2) / 2));
         }
         UpdateCostText();
+    }
+    [System.Serializable]
+    public class Encounter
+    {
+        public string name;
+        public int bricks;
+        public int speed;
+        public int setback;
+    }
+    [System.Serializable]
+    public class AllEncounters
+    {
+        public Encounter[] encounters;
     }
 }

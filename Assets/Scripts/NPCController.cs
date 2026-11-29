@@ -100,13 +100,13 @@ public class NPCController : MonoBehaviour
                 {
                     case 0:
                         inBattle = true;
-                        bm.StartBattle(true);
+                        bm.StartBattle(true, 0);
                         pi.SwitchCurrentActionMap("UI");
                         pm.context = 2;
                         break;
                     case 1:
                         inBattle = true;
-                        bm.StartBattle(false);
+                        bm.StartBattle(false, eventData[currentEvent]);
                         pi.SwitchCurrentActionMap("UI");
                         pm.context = 5;
                         break;
@@ -131,6 +131,7 @@ public class NPCController : MonoBehaviour
                 {
                     skipped = false;
                 }
+                //also despite the name of the commit this isn't even the biggest buxfix in here. you have no idea how long i've spent here.
             }
         }
         Debug.Log(currentEvent);
