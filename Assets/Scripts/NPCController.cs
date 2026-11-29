@@ -16,12 +16,14 @@ public class NPCController : MonoBehaviour
     [SerializeField] private int[] eventData;
     [SerializeField] private int[] stageEventNums;
     [SerializeField] private GameObject tooltip;
+    [SerializeField] private InventoryManager im;
+    [SerializeField] private NPCManager nm;
     private int currentLine;
     private int currentEvent;
     private bool inBattle = false;
     private bool nextExit = true;
     private bool skipped = false;
-    public int convStage = 0;
+    public int convStage;
     public bool hasTooltip;
     public bool battleResult;
     public int numStages;
@@ -35,9 +37,13 @@ public class NPCController : MonoBehaviour
     }
     public void Activate(bool setup)
     {
+        nm.npcStages[id] = convStage;
         if(setup)
         {
-            tooltip.GetComponent<Animator>().SetBool("InRadius", false);
+            if(hasTooltip)
+            {
+                tooltip.GetComponent<Animator>().SetBool("InRadius", false);
+            }
             inBattle = false;
         }
         currentEvent = 0;
@@ -88,6 +94,7 @@ public class NPCController : MonoBehaviour
     2. coin collect
     3. skip event stages
     4. trigger event
+    5. give item
     */
     private void CheckEvent()
     {
@@ -111,7 +118,7 @@ public class NPCController : MonoBehaviour
                         pm.context = 5;
                         break;
                     case 2:
-                        //
+                        im.UpdateCoins(eventData[currentEvent]);
                         break;
                     case 3:
                         convStage += eventData[currentEvent];
@@ -121,6 +128,9 @@ public class NPCController : MonoBehaviour
                         break;
                     case 4:
                         em.TriggerEvent(eventData[currentEvent]);
+                        break;
+                    case 5:
+                        im.items.Add(eventData[currentEvent]);
                         break;
                 }
                 //this is a bugfix based on pure guesswork. neither i nor anyone on this earthly sphere could detail the inner workings of the NPCController. and yet, it persists. through time and toil, humanity always prevails against its computer-borne error counterparts. i am the physical embodiment of the infinite monkeys on a typewriter. though i know not what my next move will be, and remember not what has come before, in time, i too will produce my own shakesperean masterpiece. though it very well take all of time to complete, that is the goal, i'm getting rewarded by the hour. pretty nice rewards, too. just as long as all of time stretches only until late february of the coming year. pretty good deal if you ask me. thanks hack club.

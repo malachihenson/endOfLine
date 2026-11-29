@@ -51,6 +51,9 @@ public class MenuManager : MonoBehaviour
             slot3 = -1,
             slot4 = -1,
             completedEvents = new List<int>(),
+            coins = 0,
+            //yes i know this is a terrible way to do it but npcStages is already in too many places for me to make it a list
+            npcStages = new int[200],
         });
         File.WriteAllText(Application.persistentDataPath + "/save1.save", json);
         StartCoroutine(NewAnim());
@@ -105,5 +108,7 @@ public class MenuManager : MonoBehaviour
         public int slot3;
         public int slot4;
         public List<int> completedEvents;
+        public int coins;
+        public int[] npcStages;
     }
 }

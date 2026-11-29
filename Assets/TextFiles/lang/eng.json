@@ -74,13 +74,13 @@
         },
         {
             "name": "tutorial_npc_009",
-            "text": "Unless you've got a giant electromagnet on you that I don't see, that was the regional antenna.",
+            "text": "Unless you've got a giant electromagnet on you that I don't see, that was the regional antenna. You didn't see or hear anything?",
             "portrait": 0,
             "speed": 0.02
         },
         {
             "name": "tutorial_npc_010",
-            "text": "I'm guessing that's not good?",
+            "text": "No, I don't remember anything like that. I'm guessing the antenna doing that isn't good?",
             "portrait": 1,
             "speed": 0.02
         },
@@ -203,7 +203,236 @@
             "text": "I'll open the door for you now. Good luck!",
             "portrait": 0,
             "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_001",
+            "text": "Oh hello!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_002",
+            "text": "I haven't seen you before.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_003",
+            "text": "Or maybe I have. All you people look the same. Were you the one I sold that bio-hook to a few days ago?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_004",
+            "text": "I have no clue who you are.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_005",
+            "text": "Aww man. I hate introducing myself. Here, you go first.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_006",
+            "text": "Sure, I'm-",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_007",
+            "text": "Hold on.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_008",
+            "text": "This is deeeefinitely something I know. I mean, you'd have to be really stupid not to know your own name, haha...",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_009",
+            "text": "ha...",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_010",
+            "text": "...",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_011",
+            "text": "You don't know, do you?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_012",
+            "text": "No! Why can't I remember! It's not hard!",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_013",
+            "text": "In fact, why can't I remember anything from before today? I know for sure I'm older than that!",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_014",
+            "text": "...",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_015",
+            "text": "Yep, not a baby. You should remember a lot more stuff than just today.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_016",
+            "text": "Oh! Maybe you have amnesia! I read about amnesia in the dictionary!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_017",
+            "text": "I started at the letter A a few weeks ago, and I'm almost up to letter D!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_018",
+            "text": "That's a... surprisingly good explanation.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_019",
+            "text": "Until I figure out something better, that's what I'm sticking with.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_020",
+            "text": "That's sad that you can't remember anything.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_021",
+            "text": "Here! You can have one of my memories!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_022",
+            "text": "Yesterday, you woke up and went outside. You went fishing until you felt really tired, and then you went to sleep.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_023",
+            "text": "Umm... thanks?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_024",
+            "text": "You're welcome! Do you want any more?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_025",
+            "text": "No thanks, I'm good.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_026",
+            "text": "By the way, you never told me your name.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_027",
+            "text": "Oh! I'm Aster. I'm a fisherman.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_028",
+            "text": "That's a nice name!",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_029",
+            "text": "Thanks! I gave it to myself from the dictionary.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_030",
+            "text": "Oh! Do you want a fishing rod? I want you to try doing my favorite thing!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_031",
+            "text": "Sure!",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_031",
+            "text": "Here you go! Just walk up to the water, cast it, and wait for a bite!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_032",
+            "text": "You got the Fishing Rod!",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_033",
+            "text": "Let me know if you need anything else!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_034",
+            "text": "Thanks!",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_035",
+            "text": "You lost your fishing rod? You can have another one! Be careful with it!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_032",
+            "text": "You got the Fishing Rod (again)!",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "fisherman_npc_036",
+            "text": "Aster is staring blankly into the water...",
+            "portrait": -1,
+            "speed": 0.02
         }
+        
     ],
     "items": [
         {
@@ -223,6 +452,12 @@
             "description": "Unlocks the door to the Area 0 servers.",
             "type": 1,
             "id": 2
+        },
+        {
+            "name": "Fishing Rod",
+            "description": "Use near water to catch fish!",
+            "type": 1,
+            "id": 3
         }
     ]
 }

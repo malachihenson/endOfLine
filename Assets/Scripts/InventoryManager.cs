@@ -14,6 +14,7 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI itemOptions;
     [SerializeField] private TextMeshProUGUI itemHeader;
     [SerializeField] private TextMeshProUGUI itemDesc;
+    [SerializeField] private TextMeshProUGUI coinCount;
     [SerializeField] private GameObject invSelector;
     [SerializeField] private GameObject invChoice;
     [SerializeField] private GameObject loadSelector;
@@ -41,6 +42,7 @@ public class InventoryManager : MonoBehaviour
     private int slotToSwitch;
     private int prevItemType;
     private bool canRemove;
+    public int coins;
     void Start()
     {
         /*for(int i=0; i<16; i++)
@@ -68,6 +70,7 @@ public class InventoryManager : MonoBehaviour
             itemHeader.text = "";
             itemDesc.text = "";
             invOpen = true;
+            UpdateCoins(0);
             UpdateList();
             UpdateSlots();
             if(invCount > 0)
@@ -569,6 +572,11 @@ public class InventoryManager : MonoBehaviour
             loadoutIconSlots[3].sprite = loadoutIcons[slot4 + 1];
             slotsTaken++;
         }
+    }
+    public void UpdateCoins (int value)
+    {
+        coins += value;
+        coinCount.text = "Coins: " + coins.ToString();
     }
 }
 [System.Serializable]
