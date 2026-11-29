@@ -82,8 +82,8 @@ public class InventoryManager : MonoBehaviour
                 loadSelector.SetActive(true);
                 loadoutPos = 0;
                 selectorState = 4;
-                LoadDescription();
             }
+            LoadDescription();
         } else
         {
             invContainer.SetActive(false);
@@ -307,8 +307,8 @@ public class InventoryManager : MonoBehaviour
                     loadSelector.SetActive(true);
                     loadoutPos = 0;
                     loadSelector.GetComponent<RectTransform>().anchoredPosition = new Vector2(-25, 25);
-                    LoadDescription();
                 }
+                LoadDescription();
                 break;
             case 1:
                 if(dir == 1)
@@ -524,6 +524,10 @@ public class InventoryManager : MonoBehaviour
                 itemHeader.text = allItems.items[valueToLoad].name;
                 itemDesc.text = allItems.items[valueToLoad].description;
             }
+        } else if(selectorState == 0)
+        {
+            itemHeader.text = allItems.items[items[selectorPos]].name;
+            itemDesc.text = allItems.items[items[selectorPos]].description;
         } else
         {
             itemHeader.text = "";

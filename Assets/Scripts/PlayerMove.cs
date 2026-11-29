@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 //this was originally only going to include the movement code, but oh well. Renaming it now would break things in way too many places :P
@@ -15,6 +14,7 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private CopyWord cw;
     [SerializeField] private EventManager em;
     [SerializeField] private DialogRenderer dr;
+    [SerializeField] private TutorialManager tm;
     private InputAction moveAction;
     private InputAction sprintAction;
     private int inRadius = 0;
@@ -80,7 +80,8 @@ public class PlayerMove : MonoBehaviour
     1: npc dialog box
     2: battle(normal)
     3: battle(word submit)
-    4: inventory*/
+    4: inventory
+    5: battle(tutorial)*/
     public void Interact(InputAction.CallbackContext InputContext)
     {
         if(!InputContext.performed) return;
@@ -88,15 +89,22 @@ public class PlayerMove : MonoBehaviour
         {
             case 1:
                 PrepareDBox();
-                currNPC.Activate();
+                currNPC.Activate(true);
                 break;
             case 2:
                 PrepareDBox();
-                if(im.items.Contains(currObj.GetComponent<KeyWall>().keyID))
+                if(currObj.GetComponent<KeyWall>().type == 0)
                 {
-                    im.items.Remove(currObj.GetComponent<KeyWall>().keyID);
-                    attemptSuccess = true;
-                    dr.RenderText(2, true);
+                    if(im.items.Contains(currObj.GetComponent<KeyWall>().keyID))
+                    {
+                        im.items.Remove(currObj.GetComponent<KeyWall>().keyID);
+                        attemptSuccess = true;
+                        dr.RenderText(2, true);
+                    } else
+                    {
+                        attemptSuccess = false;
+                        dr.RenderText(3, true);
+                    }
                 } else
                 {
                     attemptSuccess = false;
@@ -121,7 +129,7 @@ public class PlayerMove : MonoBehaviour
                         {
                             em.TriggerEvent(currObj.GetComponent<KeyWall>().eventID);
                         }
-                        ExitDBox();
+                        ExitDBox(false);
                         break;
                 }
                 break;
@@ -130,6 +138,9 @@ public class PlayerMove : MonoBehaviour
                 break;
             case 4:
                 im.SelectItem();
+                break;
+            case 5:
+                tm.Advance();
                 break;
         }
     }
@@ -201,9 +212,26 @@ public class PlayerMove : MonoBehaviour
         //maybe this could case errors in the future? check back here if problems with multiple collisions
         inRadius = 0;
     }
-    public void BattleReturn()
+    public void BattleReturn(bool outcome)
     {
-        pi.SwitchCurrentActionMap("Player");
+        
+        currNPC.ToggleTooltip(false);
+        if(currNPC.convStage < currNPC.numStages - 1)
+        {
+            currNPC.battleResult = outcome;
+            if(outcome)
+            {
+                currNPC.convStage += 1;
+            } else
+            {
+                currNPC.convStage += 2;
+            }
+            PrepareDBox();
+            currNPC.Activate(true);
+        } else
+        {
+            pi.SwitchCurrentActionMap("Player");
+        }
     }
     public void PrepareDBox()
     {
@@ -211,10 +239,18 @@ public class PlayerMove : MonoBehaviour
         pi.SwitchCurrentActionMap("UI");
         context = 1;
     }
-    public void ExitDBox()
+    public void ExitDBox(bool battle)
     {
         dr.ToggleBox(false);
-        pi.SwitchCurrentActionMap("Player");
-        context = 0;
+        if(!battle)
+        {
+            pi.SwitchCurrentActionMap("Player");
+            context = 0;
+        } else
+        {
+            pi.SwitchCurrentActionMap("UI");
+            context = 5;
+        }
+        
     }
 }

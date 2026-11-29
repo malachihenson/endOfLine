@@ -19,6 +19,8 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private GameObject topBar;
     [SerializeField] private GameObject mainGame;
     [SerializeField] private GameObject winBox;
+    [SerializeField] private GameObject enemy;
+    [SerializeField] private GameObject tutorialWindow;
     [SerializeField] private GameObject[] challenges;
     [SerializeField] private GameObject globalFade;
     [SerializeField] private Transform attackVector;
@@ -41,6 +43,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private SaveManager sm;
     private bool selectedDifficulty = false;
     private bool gameOver = false;
+    public bool outcome;
     public int tokenDifficulty = -1;
     private int tokens;
     private int startingTokenAmount = 5;
@@ -49,7 +52,7 @@ public class BattleManager : MonoBehaviour
     private int pushTimes = 0;
     private int buildTimes = 0;
     private int AVSpeed = 5;
-    private int DVSpeed = 8;
+    private int DVSpeed = 50;
     private int clumpSize = 2;
     private int clumpNum = 0;
     private int challengeValue = 0;
@@ -111,7 +114,7 @@ public class BattleManager : MonoBehaviour
             buildButton.enabled = true;
         }
     }
-    public void StartBattle()
+    public void StartBattle(bool tutorial)
     {
         //eventually animate intro, for now we will have intrusive popup
         gameOver = false;
@@ -121,6 +124,7 @@ public class BattleManager : MonoBehaviour
         startHint.SetActive(true);
         content.SetActive(false);
         topBar.SetActive(false);
+        tutorialWindow.SetActive(false);
         lm.gameObject.SetActive(false);
         for(int i=0; i<challenges.Length; i++)
         {
@@ -130,7 +134,6 @@ public class BattleManager : MonoBehaviour
         defenseVector.localPosition = new Vector3(0, 100, 0);
         attackSpawner.SpawnBrick(7);
         defenseSpawner.SpawnBrick(7);
-        StartCoroutine(StartAttack());
         barLeft.ResetTrigger("Win");
         barRight.ResetTrigger("Win");
         endAnim.ResetTrigger("Win");
@@ -144,9 +147,15 @@ public class BattleManager : MonoBehaviour
         //PLEASE REMOVE THIS LATER WHEN ENEMY JSON FILE IS ADDED
         enemyName = "PinchBot";
         enemyNameText.text = enemyName;
-        battleStartTime = Time.time;
         pushTimes = 0;
         buildTimes = 0;
+        if(tutorial)
+        {
+            StartCoroutine(StartTutorial());
+        } else
+        {
+            StartCoroutine(StartAttack());
+        }
     }
     public void Push()
     {
@@ -272,12 +281,24 @@ public class BattleManager : MonoBehaviour
     {
         failShaker.SetTrigger("Shake");
     }
-    IEnumerator StartAttack()
+    public void TutorialAttack()
     {
+        enemy.SetActive(true);
+        StartCoroutine(StartAttack());
+    }
+    public IEnumerator StartAttack()
+    {
+        battleStartTime = Time.time;
         yield return new WaitForSeconds(5);
         SyncVectors();
         AVController.BeginPath();
         DVController.BeginPath();
+    }
+    IEnumerator StartTutorial()
+    {
+        yield return new WaitForSeconds(1.9f);
+        enemy.SetActive(false);
+        tutorialWindow.SetActive(true);
     }
     IEnumerator PushAttack()
     {
@@ -316,6 +337,7 @@ public class BattleManager : MonoBehaviour
     }
     IEnumerator WinGame()
     {
+        outcome = true;
         yield return new WaitForSeconds(3);
         endAnim.SetTrigger("Win");
         barLeft.SetTrigger("Win");
@@ -326,6 +348,7 @@ public class BattleManager : MonoBehaviour
     }
     IEnumerator LoseGame()
     {
+        outcome = false;
         yield return new WaitForSeconds(1.5f);
         lm.gameObject.SetActive(true);
         lm.StartLoss();
@@ -353,7 +376,7 @@ public class BattleManager : MonoBehaviour
         mainGame.SetActive(true);
         yield return new WaitForSeconds(1.4f);
         globalFade.SetActive(false);
-        pm.BattleReturn();
+        pm.BattleReturn(outcome);
         sm.AutoSave();
     }
     IEnumerator IncreaseCost(int type)

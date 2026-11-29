@@ -18,7 +18,8 @@ public class EventManager : MonoBehaviour
     }
     /*
     EVENT TABLE
-    0. keywall1 open (test)
+    0. keywall1 open
+    1. keywall2 open (npc)
     */
     public void TriggerEvent(int eventID)
     {
@@ -26,6 +27,11 @@ public class EventManager : MonoBehaviour
         {
             case 0:
                 KeyWalls[0].gameObject.SetActive(false);
+                completedEvents.Add(0);
+                break;
+            case 1:
+                KeyWalls[1].gameObject.SetActive(false);
+                completedEvents.Add(1);
                 break;
         }
     }

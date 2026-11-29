@@ -6,34 +6,46 @@ public class NPCController : MonoBehaviour
     [SerializeField] private PlayerInput pi;
     [SerializeField] private PlayerMove pm;
     [SerializeField] private BattleManager bm;
+    [SerializeField] private EventManager em;
     [SerializeField] private int id;
-    [SerializeField] private int startingLine;
-    [SerializeField] private int endingLine;
+    [SerializeField] private int[] startingLines;
+    [SerializeField] private int[] endingLines;
     //note about events: they will always trigger before the text of their associated line
     [SerializeField] private int[] eventLines;
     [SerializeField] private int[] eventLineTypes;
+    [SerializeField] private int[] eventData;
+    [SerializeField] private int[] stageEventNums;
     [SerializeField] private GameObject tooltip;
     private int currentLine;
     private int currentEvent;
     private bool inBattle = false;
+    private bool nextExit = true;
+    private bool skipped = false;
+    public int convStage = 0;
     public bool hasTooltip;
+    public bool battleResult;
+    public int numStages;
     void Start()
     {
-        if(hasTooltip)
-        {
-            //tooltip.SetActive(false);
-        }
+        nextExit = true;
     }
     void Update()
     {
         
     }
-    public void Activate()
+    public void Activate(bool setup)
     {
-        tooltip.GetComponent<Animator>().SetBool("InRadius", false);
+        if(setup)
+        {
+            tooltip.GetComponent<Animator>().SetBool("InRadius", false);
+            inBattle = false;
+        }
         currentEvent = 0;
-        inBattle = false;
-        currentLine = startingLine;
+        for(int i=0; i<convStage; i++)
+        {
+            currentEvent += stageEventNums[i];
+        }
+        currentLine = startingLines[convStage];
         CheckEvent();
         dr.RenderText(currentLine, false);
         currentLine++;
@@ -41,9 +53,9 @@ public class NPCController : MonoBehaviour
     public void Advance()
     {
         CheckEvent();
-        if(currentLine < endingLine)
+        if(currentLine < endingLines[convStage])
         {
-            if(currentLine == endingLine)
+            if(currentLine == endingLines[convStage])
             {
                 dr.RenderText(currentLine, true);
             } else
@@ -53,12 +65,34 @@ public class NPCController : MonoBehaviour
             currentLine++;
         } else
         {
-            pm.ExitDBox();
+            if(nextExit)
+            {
+                if(inBattle)
+                {
+                    pm.ExitDBox(true);
+                } else
+                {
+                    pm.ExitDBox(false);
+                }
+            } else
+            {
+                nextExit = true;
+            }
         }
+        
     }
+    /*
+    event type reference
+    0. tutorial battle
+    1. normal battle
+    2. coin collect
+    3. skip event stages
+    4. trigger event
+    */
     private void CheckEvent()
     {
-        if(eventLines.Length > 0)
+        Debug.Log(currentEvent);
+        if(eventLines.Length > 0 && currentEvent < eventLines.Length)
         {
             if(eventLines[currentEvent] == currentLine)
             {
@@ -66,14 +100,41 @@ public class NPCController : MonoBehaviour
                 {
                     case 0:
                         inBattle = true;
-                        bm.StartBattle();
+                        bm.StartBattle(true);
                         pi.SwitchCurrentActionMap("UI");
                         pm.context = 2;
                         break;
+                    case 1:
+                        inBattle = true;
+                        bm.StartBattle(false);
+                        pi.SwitchCurrentActionMap("UI");
+                        pm.context = 5;
+                        break;
+                    case 2:
+                        //
+                        break;
+                    case 3:
+                        convStage += eventData[currentEvent];
+                        nextExit = false;
+                        skipped = true;
+                        Activate(false);
+                        break;
+                    case 4:
+                        em.TriggerEvent(eventData[currentEvent]);
+                        break;
                 }
-                currentEvent++;
+                //this is a bugfix based on pure guesswork. neither i nor anyone on this earthly sphere could detail the inner workings of the NPCController. and yet, it persists. through time and toil, humanity always prevails against its computer-borne error counterparts. i am the physical embodiment of the infinite monkeys on a typewriter. though i know not what my next move will be, and remember not what has come before, in time, i too will produce my own shakesperean masterpiece. though it very well take all of time to complete, that is the goal, i'm getting rewarded by the hour. pretty nice rewards, too. just as long as all of time stretches only until late february of the coming year. pretty good deal if you ask me. thanks hack club.
+                if(!skipped)
+                {
+                    currentEvent++;
+                } else
+                {
+                    skipped = false;
+                }
             }
         }
+        Debug.Log(currentEvent);
+
     }
     public void ToggleTooltip(bool state)
     {

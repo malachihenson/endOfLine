@@ -23,6 +23,186 @@
             "text": "You don't have a key that fits this lock.",
             "portrait": -1,
             "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_001",
+            "text": "Wha..?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_002",
+            "text": "What happened?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_003",
+            "text": "What do you mean?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_004",
+            "text": "My processors are in a state of shock. One moment while I recalibrate...",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_005",
+            "text": "...................",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_006",
+            "text": "...................",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_007",
+            "text": "Apologies. A few minutes ago, my sensors detected a giant electromagnetic pulse to the north.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_008",
+            "text": "I barely recovered from the hardware faults, but what's more concerning is what caused the pulse.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_009",
+            "text": "Unless you've got a giant electromagnet on you that I don't see, that was the regional antenna.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_010",
+            "text": "I'm guessing that's not good?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_011",
+            "text": "Really bad. Without the antenna... well, let's just say you won't be seeing any other people for a while.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_012",
+            "text": "So we're alone?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_013",
+            "text": "No, there's still plenty of robots around. I doubt all of them will be as friendly as me, though.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_014",
+            "text": "Pulses like this can flip weaker bots' behavior cores, leading them to attack you on sight.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_015",
+            "text": "In fact, this room won't hold for much longer. I should really show you-",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_016",
+            "text": "Wait. If all the people are gone, why are the robots still here?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_017",
+            "text": "I really don't have time to get into specifics right now.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_018",
+            "text": "If you're looking for more answers, someone in town should be able to help. It's directly west of here.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_019",
+            "text": "For now, though, I have to show you how to fight before the bots breach this room's barrier.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_020",
+            "text": "Ready?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_021",
+            "text": "Um... I guess?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_022",
+            "text": "Good enough. Let's battle!",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_win_001",
+            "text": "Congratulations! Here's some coins for your victory.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_win_002",
+            "text": "You got 25 coins!",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_win_003",
+            "text": "You can check your coins in your inventory by pressing Q.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_lose_001",
+            "text": "Oof. Try not to let that happen next time. Here's some coins for trying anyway.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_lose_002",
+            "text": "You got 25 coins!",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_lose_003",
+            "text": "You can check your coins in your inventory by pressing Q.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_lose_004",
+            "text": "I trust you'll win in your next encounter.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_end_001",
+            "text": "I'll open the door for you now. Good luck!",
+            "portrait": 0,
+            "speed": 0.02
         }
     ],
     "items": [
@@ -39,8 +219,8 @@
             "id": 1
         },
         {
-            "name": "Key",
-            "description": "A normal key. It unlocks most things.",
+            "name": "Server Key",
+            "description": "Unlocks the door to the Area 0 servers.",
             "type": 1,
             "id": 2
         }

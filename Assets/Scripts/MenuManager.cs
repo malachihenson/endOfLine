@@ -72,7 +72,7 @@ public class MenuManager : MonoBehaviour
         main.SetActive(false);
         yield return new WaitForSeconds(0.5f);
         loader.SetActive(true);
-        SceneManager.LoadScene("MainGame");
+        SceneManager.LoadScene("Area0");
     }
     IEnumerator NewAnim()
     {
@@ -84,7 +84,7 @@ public class MenuManager : MonoBehaviour
         yield return new WaitForSeconds(6);
         warning.SetActive(false);
         loader.SetActive(true);
-        SceneManager.LoadScene("MainGame");
+        SceneManager.LoadScene("Area0");
     }
     IEnumerator SettingsAnim()
     {
