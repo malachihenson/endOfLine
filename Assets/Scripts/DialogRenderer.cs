@@ -25,6 +25,14 @@ public class DialogRenderer : MonoBehaviour
     {
         
     }
+    public void CustomRender(string text)
+    {
+        textToRender = text;
+        portraitBox.gameObject.SetActive(false);
+        dialogText.text = "";
+        currentChar = 0;
+        InvokeRepeating("RenderChar", 0.1f, 0.02f);
+    }
     public void RenderText(int idToRender, bool lastLine)
     {
         if(lastLine)

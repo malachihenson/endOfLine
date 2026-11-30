@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: testTile
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
   m_Sprite: {fileID: -1455407157388543076, guid: aa30fed0b6d35f644b42f4d3ba8718d2, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
     e01: 0

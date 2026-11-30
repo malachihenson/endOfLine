@@ -457,6 +457,36 @@
             "description": "Use near water to catch fish!",
             "type": 1,
             "id": 3
+        },
+        {
+            "name": "IntFish",
+            "description": "Travels in whole-numbered groups.",
+            "type": 1,
+            "id": 4
+        },
+        {
+            "name": "FloatFish",
+            "description": "Travels in floating-point numbered groups. Good thing you found a whole one.",
+            "type": 1,
+            "id": 5
+        },
+        {
+            "name": "BoolFish",
+            "description": "Either exists, or does not. When it exists, it swims alone.",
+            "type": 1,
+            "id": 6
+        },
+        {
+            "name": "NullFish",
+            "description": "A fish, but not a fish. The favorite of a certain townsperson.",
+            "type": 1,
+            "id": 7
+        },
+        {
+            "name": "BananaFish",
+            "description": "An extremely rare fish only found in perfect water conditions.",
+            "type": 1,
+            "id": 8
         }
     ]
 }

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 //this was originally only going to include the movement code, but oh well. Renaming it now would break things in way too many places :P
@@ -15,6 +16,8 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private EventManager em;
     [SerializeField] private DialogRenderer dr;
     [SerializeField] private TutorialManager tm;
+    [SerializeField] private GameObject fishingRod;
+    [SerializeField] private GameObject splash;
     private InputAction moveAction;
     private InputAction sprintAction;
     private int inRadius = 0;
@@ -22,18 +25,30 @@ public class PlayerMove : MonoBehaviour
     private GameObject currObj;
     private float realSpeed;
     private bool autoSprint;
+    private bool movementEnabled;
     private bool attemptSuccess;
     private float isSprinting;
+    private Vector3 moveValue;
+    public Vector3 rodEndPos;
+    private bool fishingComplete = false;
     void Start()
     {
         UpdateSettings();
         pi.actions.FindActionMap("UI").Disable();
         moveAction = InputSystem.actions.FindAction("Move");
         sprintAction = InputSystem.actions.FindAction("Sprint");
+        fishingRod.SetActive(false);
+        movementEnabled = true;
     }
     void FixedUpdate()
     {
-        Vector3 moveValue = moveAction.ReadValue<Vector2>();
+        if(movementEnabled)
+        {
+            moveValue = moveAction.ReadValue<Vector2>();
+        } else
+        {
+            moveValue = new Vector3(0, 0, 0);
+        }
         isSprinting = sprintAction.ReadValue<float>();
         if(isSprinting == 1)
         {
@@ -86,7 +101,8 @@ public class PlayerMove : MonoBehaviour
     2: battle(normal)
     3: battle(word submit)
     4: inventory
-    5: battle(tutorial)*/
+    5: battle(tutorial)
+    6: fishing dialog box*/
     public void Interact(InputAction.CallbackContext InputContext)
     {
         if(!InputContext.performed) return;
@@ -121,7 +137,19 @@ public class PlayerMove : MonoBehaviour
             case 3:
                 if(im.items.Contains(3))
                 {
-                    //cast fishing rod
+                    if(movementEnabled)
+                    {
+                        fishingComplete = false;
+                        movementEnabled = false;
+                        pi.SwitchCurrentActionMap("UI");
+                        splash.SetActive(false);
+                        fishingRod.SetActive(true);
+                        playerAnim.SetBool("Fishing", true);
+                        StartCoroutine(Splash());
+                        rodEndPos = new Vector3(transform.position.x, transform.position.y, 0) - new Vector3(0, 2.4f, 0);
+                        currObj.GetComponent<FishingZone>().fishingController.StartFishing();
+                        context = 6;
+                    }
                 }
                 break;
         }
@@ -154,6 +182,16 @@ public class PlayerMove : MonoBehaviour
                 break;
             case 5:
                 tm.Advance();
+                break;
+            case 6:
+                if(!fishingComplete)
+                {
+                    fishingComplete = true;
+                    StartCoroutine(FishingEnd());
+                } else
+                {
+                    ExitDBox(false);
+                }
                 break;
         }
     }
@@ -218,6 +256,7 @@ public class PlayerMove : MonoBehaviour
                 if(inRadius == 0)
                 {
                     inRadius = 3;
+                    currObj = other.gameObject;
                 }
                 break;
         }
@@ -228,7 +267,6 @@ public class PlayerMove : MonoBehaviour
         {
             currNPC.ToggleTooltip(false);
         }
-        //maybe this could case errors in the future? check back here if problems with multiple collisions
         inRadius = 0;
     }
     public void BattleReturn(bool outcome)
@@ -263,6 +301,7 @@ public class PlayerMove : MonoBehaviour
         dr.ToggleBox(false);
         if(!battle)
         {
+            movementEnabled = true;
             pi.SwitchCurrentActionMap("Player");
             context = 0;
         } else
@@ -270,6 +309,31 @@ public class PlayerMove : MonoBehaviour
             pi.SwitchCurrentActionMap("UI");
             context = 5;
         }
-        
+    }
+    public void AnnounceItem(int id)
+    {
+        im.items.Add(id);
+        dr.ToggleBox(true);
+        pi.SwitchCurrentActionMap("UI");
+        dr.CustomRender("You got a " + im.allItems.items[id].name + "!");
+    }
+    IEnumerator FishingEnd()
+    {
+        playerAnim.SetBool("Fishing", false);
+        bool result = currObj.GetComponent<FishingZone>().fishingController.Reel();
+        yield return new WaitForSeconds(0.25f);
+        if(!result)
+        {
+            movementEnabled = true;
+            pi.SwitchCurrentActionMap("Player");
+        }
+        fishingRod.SetActive(false);
+    }
+    IEnumerator Splash()
+    {
+        yield return new WaitForSeconds(0.3f);
+        splash.SetActive(true);
+        yield return new WaitForSeconds(0.2f);
+        splash.SetActive(false);
     }
 }

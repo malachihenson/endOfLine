@@ -25,7 +25,7 @@ public class InventoryManager : MonoBehaviour
     private bool invOpen = false;
     public List<int> items = new List<int>();
     private Vector2[] gridPositions = {new Vector2(-25, 25), new Vector2(25, 25), new Vector2(-25, -25), new Vector2(-25, 25)};
-    private InventoryItems allItems;
+    public InventoryItems allItems;
     private int invCount;
     private string listToUpdate;
     private int selectorPos;
