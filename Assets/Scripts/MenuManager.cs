@@ -14,18 +14,26 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject settings;
     [SerializeField] private Animator mainAnim;
     private int introStage = 0;
+    private bool intro = true;
     void Start()
     {
-        mainAnim.ResetTrigger("FadeOut");
-        attrib.SetActive(true);
-        main.SetActive(false);
         loader.SetActive(false);
         warning.SetActive(false);
         settings.SetActive(false);
+        if(Time.time <= 2.0f)
+        {
+            mainAnim.ResetTrigger("FadeOut");
+            attrib.SetActive(true);
+            main.SetActive(false);
+        } else
+        {
+            intro = false;
+            main.SetActive(true);
+        }
     }
     void Update()
     {
-        if(Time.time >= 7.0f && introStage == 0)
+        if(Time.time >= 7.0f && introStage == 0 && intro)
         {
             introStage++;
             main.SetActive(true);

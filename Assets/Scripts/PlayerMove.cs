@@ -16,6 +16,7 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private EventManager em;
     [SerializeField] private DialogRenderer dr;
     [SerializeField] private TutorialManager tm;
+    [SerializeField] private PauseManager pm;
     [SerializeField] private GameObject fishingRod;
     [SerializeField] private GameObject splash;
     private InputAction moveAction;
@@ -234,6 +235,11 @@ public class PlayerMove : MonoBehaviour
                 }
                 break;
         }
+    }
+    public void Pause(InputAction.CallbackContext InputContext)
+    {
+        if (!InputContext.performed) return;
+        pm.ToggleMenu();
     }
     public void UpdateSettings()
     {
