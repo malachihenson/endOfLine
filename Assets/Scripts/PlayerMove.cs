@@ -57,23 +57,28 @@ public class PlayerMove : MonoBehaviour
         if(moveValue.x > 0)
         {
             playerAnim.SetInteger("WalkDir", 2);
+            playerAnim.SetBool("Walking", true);
         }
         if(moveValue.x < 0)
         {
             playerAnim.SetInteger("WalkDir", 4);
+            playerAnim.SetBool("Walking", true);
         }
         if(moveValue.y > 0)
         {
             playerAnim.SetInteger("WalkDir", 1);
-        }
+            playerAnim.SetBool("Walking", true);
+        } 
         if(moveValue.y < 0)
         {
             playerAnim.SetInteger("WalkDir", 3);
+            playerAnim.SetBool("Walking", true);
         }
-        /*if(moveValue == new Vector3(0, 0, 0))
+        if(moveValue == new Vector3(0, 0, 0))
         {
             playerAnim.SetInteger("WalkDir", 0);
-        }*/
+            playerAnim.SetBool("Walking", false);
+        }
         playerRB.MovePosition(gameObject.transform.position + (realSpeed * Time.fixedDeltaTime * moveValue));
     }
     /*player context states:
@@ -85,9 +90,11 @@ public class PlayerMove : MonoBehaviour
     public void Interact(InputAction.CallbackContext InputContext)
     {
         if(!InputContext.performed) return;
+        Debug.Log(inRadius);
         switch(inRadius)
         {
             case 1:
+                
                 PrepareDBox();
                 currNPC.Activate(true);
                 break;
@@ -109,6 +116,12 @@ public class PlayerMove : MonoBehaviour
                 {
                     attemptSuccess = false;
                     dr.RenderText(3, true);
+                }
+                break;
+            case 3:
+                if(im.items.Contains(3))
+                {
+                    //cast fishing rod
                 }
                 break;
         }
@@ -200,6 +213,12 @@ public class PlayerMove : MonoBehaviour
             case "KeyWall":
                 inRadius = 2;
                 currObj = other.gameObject;
+                break;
+            case "FishingZone":
+                if(inRadius == 0)
+                {
+                    inRadius = 3;
+                }
                 break;
         }
     }

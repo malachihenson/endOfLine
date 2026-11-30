@@ -45,11 +45,7 @@ public class InventoryManager : MonoBehaviour
     public int coins;
     void Start()
     {
-        /*for(int i=0; i<16; i++)
-        {
-            items.Add(UnityEngine.Random.Range(0, 2));
-        }*/
-        items.Add(2);
+        //items.Add(2);
         invContainer.SetActive(false);
         loadoutContainer.SetActive(false);
         allItems = JsonUtility.FromJson<InventoryItems>(langFiles[sm.language].text);
@@ -123,6 +119,7 @@ public class InventoryManager : MonoBehaviour
                         selectorPos--;
                     }
                     UpdateList();
+                    LoadDescription();
                     
                 } else if(subSelectorPos == 0)
                 {

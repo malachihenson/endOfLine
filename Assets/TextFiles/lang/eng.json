@@ -332,7 +332,7 @@
         },
         {
             "name": "fisherman_npc_022",
-            "text": "Yesterday, you woke up and went outside. You went fishing until you felt really tired, and then you went to sleep.",
+            "text": "One day, you woke up and went outside. You went fishing until you felt really tired, and then you went to sleep. The end.",
             "portrait": 0,
             "speed": 0.02
         },
@@ -432,7 +432,6 @@
             "portrait": -1,
             "speed": 0.02
         }
-        
     ],
     "items": [
         {

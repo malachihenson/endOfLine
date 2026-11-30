@@ -15,6 +15,10 @@ public class NPCController : MonoBehaviour
     [SerializeField] private int[] eventLineTypes;
     [SerializeField] private int[] eventData;
     [SerializeField] private int[] stageEventNums;
+    [SerializeField] private bool returnItem;
+    [SerializeField] private int itemToReturn;
+    [SerializeField] private int returnStage;
+    [SerializeField] private int gotStage;
     [SerializeField] private GameObject tooltip;
     [SerializeField] private InventoryManager im;
     [SerializeField] private NPCManager nm;
@@ -37,6 +41,11 @@ public class NPCController : MonoBehaviour
     }
     public void Activate(bool setup)
     {
+        if(returnItem && convStage > gotStage && !im.items.Contains(itemToReturn))
+        {
+            convStage = returnStage;
+            Debug.Log(convStage);
+        }
         nm.npcStages[id] = convStage;
         if(setup)
         {
@@ -95,10 +104,10 @@ public class NPCController : MonoBehaviour
     3. skip event stages
     4. trigger event
     5. give item
+    6. skip event stages (close directly)
     */
     private void CheckEvent()
     {
-        Debug.Log(currentEvent);
         if(eventLines.Length > 0 && currentEvent < eventLines.Length)
         {
             if(eventLines[currentEvent] == currentLine)
@@ -132,6 +141,12 @@ public class NPCController : MonoBehaviour
                     case 5:
                         im.items.Add(eventData[currentEvent]);
                         break;
+                    case 6:
+                        convStage += eventData[currentEvent];
+                        skipped = true;
+                        pm.ExitDBox(false);
+                        nm.npcStages[id] = convStage;
+                        break;
                 }
                 //this is a bugfix based on pure guesswork. neither i nor anyone on this earthly sphere could detail the inner workings of the NPCController. and yet, it persists. through time and toil, humanity always prevails against its computer-borne error counterparts. i am the physical embodiment of the infinite monkeys on a typewriter. though i know not what my next move will be, and remember not what has come before, in time, i too will produce my own shakesperean masterpiece. though it very well take all of time to complete, that is the goal, i'm getting rewarded by the hour. pretty nice rewards, too. just as long as all of time stretches only until late february of the coming year. pretty good deal if you ask me. thanks hack club.
                 if(!skipped)
@@ -144,8 +159,6 @@ public class NPCController : MonoBehaviour
                 //also despite the name of the commit this isn't even the biggest buxfix in here. you have no idea how long i've spent here.
             }
         }
-        Debug.Log(currentEvent);
-
     }
     public void ToggleTooltip(bool state)
     {
