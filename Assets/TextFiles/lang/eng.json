@@ -437,6 +437,126 @@
             "text": "The world may be chaotic, but your desire to persist remains. I have faith in you.",
             "portrait": 0,
             "speed": 0.02
+        },
+        {
+            "name": "terminal_001_001",
+            "text": "EVENT LOG\n-------------",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_001_002",
+            "text": "Event Log cannot reach the event storage servers. Please recheck your connection and try again.",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_002_001",
+            "text": "HIGH-FIDELITY UPDATE ROOM 2\nA secure, 99.99% uptime room to recieve secure updates.",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_002_002",
+            "text": "Warning! The Update Room could not establish a secure connection to the update servers.",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_002_003",
+            "text": "Please do not attempt to update, as your systems may become permanently corrupted.",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "broken_npc_001",
+            "text": ".....",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "broken_npc_002",
+            "text": ":5R-P=?En((;dT6Rv**%jra#GJerF@",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "broken_npc_003",
+            "text": ":X#Y)EG2pn,NBy$@AQB]DV)D@M]GSn???????????",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_003_001",
+            "text": "AREA 0 ANTENNA",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_003_002",
+            "text": "This area is for authorized personnel only. Further trespassing could result in catastrophic consequences.",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_004_001",
+            "text": "TOWN POWER CONTROL ROOM",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_004_002",
+            "text": "Power control is currently locked. To restore controls from automatic mode, connect this terminal to the servers.",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_005_001",
+            "text": "TOWN VENTILATION SYSTEM CONTROL ROOM",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_005_002",
+            "text": "Current temperature: 7 degrees Celsius\nCoolant depletion: 97%",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_005_003",
+            "text": "WARNING: Please connect to network to replenish coolant before depletion!",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "cooler_npc_001",
+            "text": "I can't replenish the coolant! This is really bad...",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_006_001",
+            "text": "ARTIFACT STORAGE ROOM",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_006_002",
+            "text": "This storage unit is write-protected. Unauthorized usage will be reported!",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_007_001",
+            "text": "ARTIFACT STORAGE ROOM",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_007_002",
+            "text": "Warning! Network connection could not be established! Storage unit unprotected!",
+            "portrait": -1,
+            "speed": 0.02
         }
     ],
     "items": [

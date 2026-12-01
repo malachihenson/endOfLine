@@ -45,9 +45,11 @@ public class DialogRenderer : MonoBehaviour
         textToRender = JsonLines.lines[idToRender].text;
         if(JsonLines.lines[idToRender].portrait == -1)
         {
+            nextIndicator.GetComponent<RectTransform>().anchoredPosition = new Vector2(450, -68);
             portraitBox.gameObject.SetActive(false);
         } else
         {
+            nextIndicator.GetComponent<RectTransform>().anchoredPosition = new Vector2(275, -68);
             portraitBox.gameObject.SetActive(true);
             portraitBox.sprite = portraits[JsonLines.lines[idToRender].portrait];
         }
