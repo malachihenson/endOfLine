@@ -10,6 +10,6 @@ public class CamFollow : MonoBehaviour
 
     void Update()
     {
-        gameObject.transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, -10);
+        gameObject.transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y - 0.5f, -10);
     }
 }

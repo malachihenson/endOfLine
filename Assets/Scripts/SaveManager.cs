@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -12,6 +13,8 @@ public class SaveManager : MonoBehaviour
     [SerializeField] private NPCManager nm;
     //this will stay 0 unless I decide to add multiple save slots (currently not planned)
     private int thisSave = 0;
+    private int prevTime;
+    private float currentTime;
     void Awake()
     {
         LoadGame(0);
@@ -20,6 +23,7 @@ public class SaveManager : MonoBehaviour
     {
         saveIcon.SetActive(false);
         InvokeRepeating("AutoSave", 120, 120);
+        currentTime = Time.time;
     }
     void Update()
     {
@@ -29,7 +33,7 @@ public class SaveManager : MonoBehaviour
     {
         string json = JsonUtility.ToJson(new SaveObject
         {
-            fileTime = 0,
+            fileTime = prevTime + (int)Math.Floor(Time.time - currentTime),
             playerPosition = pm.gameObject.transform.position,
             areaID = pm.currentArea,
             items = im.items,
@@ -49,6 +53,7 @@ public class SaveManager : MonoBehaviour
         thisSave = currentSave;
         string json = File.ReadAllText(Application.persistentDataPath + "/save" + (currentSave + 1).ToString() + ".save");
         SaveObject saveObject = JsonUtility.FromJson<SaveObject>(json);
+        prevTime = saveObject.fileTime;
         pm.gameObject.transform.position = saveObject.playerPosition;
         pm.currentArea = saveObject.areaID;
         im.items = saveObject.items;

@@ -26,7 +26,7 @@ public class PlayerMove : MonoBehaviour
     private GameObject currObj;
     private float realSpeed;
     private bool autoSprint;
-    private bool movementEnabled;
+    public bool movementEnabled;
     private bool attemptSuccess;
     private float isSprinting;
     private Vector3 moveValue;
@@ -153,6 +153,13 @@ public class PlayerMove : MonoBehaviour
                     }
                 }
                 break;
+            case 4:
+                Door currentDoor = currObj.GetComponent<Door>();
+                if(currentDoor.askMode)
+                {
+                    currentDoor.OpenDoor();
+                }
+                break;
         }
     }
     public void Submit(InputAction.CallbackContext InputContext)
@@ -264,6 +271,10 @@ public class PlayerMove : MonoBehaviour
                     inRadius = 3;
                     currObj = other.gameObject;
                 }
+                break;
+            case "Door":
+                inRadius = 4;
+                currObj = other.gameObject;
                 break;
         }
     }
