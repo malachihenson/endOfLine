@@ -171,6 +171,7 @@ public class PlayerMove : MonoBehaviour
                 //eventually expand this for multi-item chests?
                 Chest currentChest = currObj.GetComponent<Chest>();
                 context = 7;
+                currentChest.ToggleChest(true);
                 if(currentChest.loot.Count == 0)
                 {
                     dr.ToggleBox(true);
@@ -180,6 +181,7 @@ public class PlayerMove : MonoBehaviour
                 {
                     AnnounceItem(currentChest.loot[0]);
                     currentChest.loot.RemoveAt(0);
+                    currentChest.cm.taken[currentChest.id] = true;
                 }
                 break;
         }
@@ -225,6 +227,7 @@ public class PlayerMove : MonoBehaviour
                 break;
             case 7:
                 ExitDBox(false);
+                currObj.GetComponent<Chest>().ToggleChest(false);
                 break;
         }
     }

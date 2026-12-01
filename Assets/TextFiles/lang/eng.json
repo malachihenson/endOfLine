@@ -575,6 +575,24 @@
             "text": "What good is a panic room if you can't stress out there?",
             "portrait": 0,
             "speed": 0.02
+        },
+        {
+            "name": "concerned_npc_001",
+            "text": "I'm very concerned with what's been happening recently.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "concerned_npc_002",
+            "text": "That's why I'm hiding in the corner.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "concerned_npc_003",
+            "text": "With walls to my back and right, I've just blocked out 50% of my life's problems.",
+            "portrait": 0,
+            "speed": 0.02
         }
     ],
     "items": [

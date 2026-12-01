@@ -62,6 +62,8 @@ public class MenuManager : MonoBehaviour
             coins = 0,
             //yes i know this is a terrible way to do it but npcStages is already in too many places for me to make it a list
             npcStages = new int[200],
+            //okay at this point im just doing it on purpose
+            chestStates = new bool[200],
         });
         File.WriteAllText(Application.persistentDataPath + "/save1.save", json);
         StartCoroutine(NewAnim());
@@ -118,5 +120,6 @@ public class MenuManager : MonoBehaviour
         public List<int> completedEvents;
         public int coins;
         public int[] npcStages;
+        public bool[] chestStates;
     }
 }
