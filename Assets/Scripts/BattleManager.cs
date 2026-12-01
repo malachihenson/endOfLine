@@ -42,6 +42,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private DiffButtons db;
     [SerializeField] private SaveManager sm;
     [SerializeField] private TextAsset encounterTable;
+    [SerializeField] private InventoryManager im;
     private bool selectedDifficulty = false;
     private bool gameOver = false;
     public bool outcome;
@@ -70,6 +71,8 @@ public class BattleManager : MonoBehaviour
     public string enemyName;
     private AllEncounters allEncounters;
     private Encounter currentEncounter;
+    private int[] itemSlots = new int[4];
+    private int defenseBricks = 7;
     void Start()
     {
         battleContainer.SetActive(false);
@@ -146,10 +149,10 @@ public class BattleManager : MonoBehaviour
         tokens = startingTokenAmount;
         UpdateCostText();
         challengesSolved = 0;
-
+        ApplyItems();
         currentEncounter = allEncounters.encounters[id];
         attackSpawner.SpawnBrick(currentEncounter.bricks);
-        defenseSpawner.SpawnBrick(7);
+        defenseSpawner.SpawnBrick(defenseBricks);
         enemyName = currentEncounter.name;
         DVSpeed = currentEncounter.speed;
         enemyNameText.text = enemyName;
@@ -162,6 +165,30 @@ public class BattleManager : MonoBehaviour
         } else
         {
             StartCoroutine(StartAttack());
+        }
+    }
+    private void ApplyItems()
+    {
+        itemSlots[0] = im.slot1;
+        itemSlots[1] = im.slot2;
+        itemSlots[2] = im.slot3;
+        itemSlots[3] = im.slot4;
+        //reset all related values here
+        defenseBricks = 7;
+        defenseSpawner.chances.Clear();
+        defenseSpawner.variants.Clear();
+        for(int i=0; i<4; i++)
+        {
+            switch(itemSlots[i])
+            {
+                case 9:
+                    defenseBricks += 2;
+                    break;
+                case 10:
+                    defenseSpawner.chances.Add(15);
+                    defenseSpawner.variants.Add(1);
+                    break;
+            }
         }
     }
     public void Push()

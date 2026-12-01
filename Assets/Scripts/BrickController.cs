@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BrickController : MonoBehaviour
 {
+    public int variant;
     private RectTransform rt;
     void Start()
     {

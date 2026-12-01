@@ -531,7 +531,7 @@
         {
             "name": "cooler_npc_001",
             "text": "I can't replenish the coolant! This is really bad...",
-            "portrait": -1,
+            "portrait": 0,
             "speed": 0.02
         },
         {
@@ -556,6 +556,24 @@
             "name": "terminal_007_002",
             "text": "Warning! Network connection could not be established! Storage unit unprotected!",
             "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "terminal_008_001",
+            "text": "EMERGENCY PANIC ROOM\nPlease remain calm while in the panic room.",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "panic_npc_001",
+            "text": "Ahhhh! I can't move two feet outside without getting swarmed!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "panic_npc_002",
+            "text": "What good is a panic room if you can't stress out there?",
+            "portrait": 0,
             "speed": 0.02
         }
     ],
@@ -613,6 +631,18 @@
             "description": "An extremely rare fish only found in perfect water conditions.",
             "type": 1,
             "id": 8
+        },
+        {
+            "name": "PaperBricks",
+            "description": "Weak, but better than nothing. Adds 2 layers of defense to your firewall.",
+            "type": 0,
+            "id": 9
+        },
+        {
+            "name": "BreathMint",
+            "description": "Probably won't save your life. Adds a 15% chance for defense layers to freeze your opponent.",
+            "type": 0,
+            "id": 10
         }
     ]
 }

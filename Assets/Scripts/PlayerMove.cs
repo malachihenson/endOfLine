@@ -109,7 +109,8 @@ public class PlayerMove : MonoBehaviour
     3: battle(word submit)
     4: inventory
     5: battle(tutorial)
-    6: fishing dialog box*/
+    6: fishing dialog box
+    7: chest exit*/
     public void Interact(InputAction.CallbackContext InputContext)
     {
         if(!InputContext.performed) return;
@@ -166,6 +167,21 @@ public class PlayerMove : MonoBehaviour
                     currentDoor.OpenDoor();
                 }
                 break;
+            case 5:
+                //eventually expand this for multi-item chests?
+                Chest currentChest = currObj.GetComponent<Chest>();
+                context = 7;
+                if(currentChest.loot.Count == 0)
+                {
+                    dr.ToggleBox(true);
+                    pi.SwitchCurrentActionMap("UI");
+                    dr.CustomRender("The chest is empty.");
+                } else
+                {
+                    AnnounceItem(currentChest.loot[0]);
+                    currentChest.loot.RemoveAt(0);
+                }
+                break;
         }
     }
     public void Submit(InputAction.CallbackContext InputContext)
@@ -206,6 +222,9 @@ public class PlayerMove : MonoBehaviour
                 {
                     ExitDBox(false);
                 }
+                break;
+            case 7:
+                ExitDBox(false);
                 break;
         }
     }
@@ -280,6 +299,10 @@ public class PlayerMove : MonoBehaviour
                 break;
             case "Door":
                 inRadius = 4;
+                currObj = other.gameObject;
+                break;
+            case "Chest":
+                inRadius = 5;
                 currObj = other.gameObject;
                 break;
         }

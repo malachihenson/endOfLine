@@ -22,6 +22,7 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private SettingsManager sm;
     [SerializeField] private Sprite[] loadoutIcons;
     [SerializeField] private Image[] loadoutIconSlots;
+    [SerializeField] private int[] loadoutIconIds;
     private bool invOpen = false;
     public List<int> items = new List<int>();
     private Vector2[] gridPositions = {new Vector2(-25, 25), new Vector2(25, 25), new Vector2(-25, -25), new Vector2(-25, 25)};
@@ -119,6 +120,13 @@ public class InventoryManager : MonoBehaviour
                         selectorPos--;
                     }
                     UpdateList();
+                    if(invCount == 0)
+                    {
+                        invSelector.SetActive(false);
+                        loadSelector.SetActive(true);
+                        loadoutPos = 0;
+                        selectorState = 4;
+                    }
                     LoadDescription();
                     
                 } else if(subSelectorPos == 0)
@@ -164,6 +172,11 @@ public class InventoryManager : MonoBehaviour
                         }
                         invSelector.SetActive(false);
                         loadSelector.SetActive(true);
+                        if(invCount == 0)
+                        {
+                            loadoutPos = 0;
+                            selectorState = 4;
+                        }
                     } else
                     {
                         //view item
@@ -542,7 +555,7 @@ public class InventoryManager : MonoBehaviour
             loadoutIconSlots[0].sprite = loadoutIcons[0];
         } else
         {
-            loadoutIconSlots[0].sprite = loadoutIcons[slot1 + 1];
+            loadoutIconSlots[0].sprite = loadoutIcons[Array.IndexOf(loadoutIconIds, slot1)];
             slotsTaken++;
         }
         if(slot2 == -1)
@@ -550,7 +563,7 @@ public class InventoryManager : MonoBehaviour
             loadoutIconSlots[1].sprite = loadoutIcons[0];
         } else
         {
-            loadoutIconSlots[1].sprite = loadoutIcons[slot2 + 1];
+            loadoutIconSlots[1].sprite = loadoutIcons[Array.IndexOf(loadoutIconIds, slot2)];
             slotsTaken++;
         }
         if(slot3 == -1)
@@ -558,7 +571,7 @@ public class InventoryManager : MonoBehaviour
             loadoutIconSlots[2].sprite = loadoutIcons[0];
         } else
         {
-            loadoutIconSlots[2].sprite = loadoutIcons[slot3 + 1];
+            loadoutIconSlots[2].sprite = loadoutIcons[Array.IndexOf(loadoutIconIds, slot3)];
             slotsTaken++;
         }
         if(slot4 == -1)
@@ -566,7 +579,7 @@ public class InventoryManager : MonoBehaviour
             loadoutIconSlots[3].sprite = loadoutIcons[0];
         } else
         {
-            loadoutIconSlots[3].sprite = loadoutIcons[slot4 + 1];
+            loadoutIconSlots[3].sprite = loadoutIcons[Array.IndexOf(loadoutIconIds, slot4)];
             slotsTaken++;
         }
     }

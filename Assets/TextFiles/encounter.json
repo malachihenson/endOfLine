@@ -2,8 +2,8 @@
     "encounters": [
         {
             "name": "Amp",
-            "bricks": 15,
-            "speed": 8,
+            "bricks": 10,
+            "speed": 6,
             "setback": 60
         }
     ]

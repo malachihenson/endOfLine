@@ -4,12 +4,16 @@ using UnityEngine.UI;
 public class BrickSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject brick1;
-    [SerializeField] private GameObject brick2;
     [SerializeField] private bool flipped;
     private int nextBrickType = 0;
-    private float offset = 0;
+    private int brickVariant = 0;
+    private int randomValue;
+    private int countValue;
     private GameObject brick;
     public List<GameObject> bricks = new List<GameObject>();
+    [SerializeField] private Sprite[] brickSprites;
+    public List<int> chances = new List<int>();
+    public List<int> variants = new List<int>();
     void Start()
     {
         
@@ -27,13 +31,26 @@ public class BrickSpawner : MonoBehaviour
             {
                 bricks[j].GetComponent<BrickController>().MoveUp(flipped);
             }
+            brick = Instantiate(brick1, Vector3.zero, transform.rotation);
+            randomValue = Random.Range(0, 100);
+            countValue = 0;
+            brickVariant = 0;
+            for(int j=0; j<chances.Count; j++)
+            {
+                if(randomValue < countValue + chances[j])
+                {
+                    brickVariant = variants[j];
+                }
+                countValue += chances[j];
+            }
+            brick.GetComponent<BrickController>().variant = brickVariant;
             if(nextBrickType == 0)
             {
-                brick = Instantiate(brick1, Vector3.zero, transform.rotation);
+                brick.GetComponent<Image>().sprite = brickSprites[brickVariant * 2];
                 nextBrickType = 1;
             } else
             {
-                brick = Instantiate(brick2, Vector3.zero, transform.rotation);
+                brick.GetComponent<Image>().sprite = brickSprites[(brickVariant * 2) + 1];
                 nextBrickType = 0;
             }
             brick.transform.parent = this.transform;

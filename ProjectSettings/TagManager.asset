@@ -8,6 +8,7 @@ TagManager:
   - KeyWall
   - FishingZone
   - Door
+  - Chest
   layers:
   - Default
   - TransparentFX

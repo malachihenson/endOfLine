@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ public class VectorController : MonoBehaviour
     [SerializeField] private BrickSpawner bs;
     private int offset;
     private int pcs = 0;
+    private int currentVariant;
     private List<GameObject> trails = new List<GameObject>();
     void Start()
     {
@@ -54,8 +56,7 @@ public class VectorController : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D col)
     {
-        bs.bricks.Remove(col.gameObject);
-        Destroy(col.gameObject);
+        currentVariant = col.gameObject.GetComponent<BrickController>().variant;
         if(flipped)
         {
             transform.position += Vector3.up * setback;
@@ -63,6 +64,12 @@ public class VectorController : MonoBehaviour
         {
             transform.position += Vector3.down * setback;
         }
+        if(currentVariant == 1)
+        {
+            StartCoroutine(Freeze());
+        } 
+        bs.bricks.Remove(col.gameObject);
+        Destroy(col.gameObject);
     }
     public void EndGame()
     {
@@ -71,4 +78,11 @@ public class VectorController : MonoBehaviour
             Destroy(trails[i]);
         }
     }
+    IEnumerator Freeze()
+    {
+        moving = false;
+        yield return new WaitForSeconds(1f);
+        moving = true;
+    }
+    
 }
