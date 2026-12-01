@@ -8,6 +8,7 @@ public class PlayerMove : MonoBehaviour
     public int currentArea = 0;
     [SerializeField] private float moveSpeed;
     [SerializeField] private Rigidbody2D playerRB;
+    [SerializeField] private CircleCollider2D triggerCol;
     [SerializeField] private PlayerInput pi;
     [SerializeField] private SettingsManager sm;
     [SerializeField] private Animator playerAnim;
@@ -32,6 +33,7 @@ public class PlayerMove : MonoBehaviour
     private Vector3 moveValue;
     public Vector3 rodEndPos;
     private bool fishingComplete = false;
+    private string currentTag = "";
     void Start()
     {
         UpdateSettings();
@@ -74,21 +76,25 @@ public class PlayerMove : MonoBehaviour
         {
             playerAnim.SetInteger("WalkDir", 2);
             playerAnim.SetBool("Walking", true);
+            triggerCol.offset = new Vector2(0.2f, -0.1f);
         }
         if(moveValue.x < 0)
         {
             playerAnim.SetInteger("WalkDir", 4);
             playerAnim.SetBool("Walking", true);
+            triggerCol.offset = new Vector2(-0.2f, -0.1f);
         }
         if(moveValue.y > 0)
         {
             playerAnim.SetInteger("WalkDir", 1);
             playerAnim.SetBool("Walking", true);
+            triggerCol.offset = new Vector2(0, 0.1f);
         } 
         if(moveValue.y < 0)
         {
             playerAnim.SetInteger("WalkDir", 3);
             playerAnim.SetBool("Walking", true);
+            triggerCol.offset = new Vector2(0, -0.2f);
         }
         if(moveValue == new Vector3(0, 0, 0))
         {
@@ -252,7 +258,7 @@ public class PlayerMove : MonoBehaviour
     {
         autoSprint = sm.autoSprint;
     }
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D other)
     {
         switch(other.gameObject.tag)
         {
@@ -277,6 +283,7 @@ public class PlayerMove : MonoBehaviour
                 currObj = other.gameObject;
                 break;
         }
+
     }
     private void OnTriggerExit2D(Collider2D other)
     {
@@ -288,7 +295,7 @@ public class PlayerMove : MonoBehaviour
     }
     public void BattleReturn(bool outcome)
     {
-        
+        inRadius = 1;
         currNPC.ToggleTooltip(false);
         if(currNPC.convStage < currNPC.numStages - 1)
         {
@@ -300,6 +307,7 @@ public class PlayerMove : MonoBehaviour
             {
                 currNPC.convStage += 2;
             }
+            pi.SwitchCurrentActionMap("UI");
             PrepareDBox();
             currNPC.Activate(true);
         } else
@@ -329,10 +337,16 @@ public class PlayerMove : MonoBehaviour
     }
     public void AnnounceItem(int id)
     {
-        im.items.Add(id);
         dr.ToggleBox(true);
         pi.SwitchCurrentActionMap("UI");
-        dr.CustomRender("You got a " + im.allItems.items[id].name + "!");
+        if(im.items.Count < 16)
+        {
+            im.items.Add(id);
+            dr.CustomRender("You got a " + im.allItems.items[id].name + "!");
+        } else
+        {
+            dr.CustomRender("You got a " + im.allItems.items[id].name + ", but your inventory is full.");
+        }
     }
     IEnumerator FishingEnd()
     {

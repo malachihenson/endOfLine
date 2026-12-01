@@ -27,6 +27,7 @@ public class NPCController : MonoBehaviour
     private bool inBattle = false;
     private bool nextExit = true;
     private bool skipped = false;
+    private bool nextRender = true;
     public int convStage;
     public bool hasTooltip;
     public bool battleResult;
@@ -62,7 +63,10 @@ public class NPCController : MonoBehaviour
         }
         currentLine = startingLines[convStage];
         CheckEvent();
-        dr.RenderText(currentLine, false);
+        if(nextRender)
+        {
+            dr.RenderText(currentLine, false);
+        }
         currentLine++;
     }
     public void Advance()
@@ -72,10 +76,16 @@ public class NPCController : MonoBehaviour
         {
             if(currentLine == endingLines[convStage])
             {
-                dr.RenderText(currentLine, true);
+                if(nextRender)
+                {
+                    dr.RenderText(currentLine, true);
+                }
             } else
             {
-                dr.RenderText(currentLine, false);
+                if(nextRender)
+                {
+                    dr.RenderText(currentLine, false);
+                }
             }
             currentLine++;
         } else
@@ -108,6 +118,7 @@ public class NPCController : MonoBehaviour
     */
     private void CheckEvent()
     {
+        nextRender = true;
         if(eventLines.Length > 0 && currentEvent < eventLines.Length)
         {
             if(eventLines[currentEvent] == currentLine)
@@ -139,7 +150,15 @@ public class NPCController : MonoBehaviour
                         em.TriggerEvent(eventData[currentEvent]);
                         break;
                     case 5:
-                        im.items.Add(eventData[currentEvent]);
+                        nextRender = false;
+                        if(im.items.Count < 16)
+                        {
+                            im.items.Add(eventData[currentEvent]);
+                            dr.CustomRender("You got a " + im.allItems.items[eventData[currentEvent]].name + "!");
+                        } else
+                        {
+                            dr.CustomRender("You got a " + im.allItems.items[eventData[currentEvent]].name + ", but your inventory is full.");
+                        }
                         break;
                     case 6:
                         convStage += eventData[currentEvent];

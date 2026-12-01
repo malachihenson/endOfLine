@@ -1,10 +1,12 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EventManager : MonoBehaviour
 {
     public List<int> completedEvents = new List<int>();
     [SerializeField] private KeyWall[] KeyWalls;
+    [SerializeField] private NPCController tutorial;
     void Start()
     {
         if(completedEvents.Count > 0)
@@ -37,6 +39,8 @@ public class EventManager : MonoBehaviour
                 break;
             case 1:
                 KeyWalls[1].gameObject.SetActive(false);
+                tutorial.convStage = 4;
+                tutorial.Activate(false);
                 if(!completedEvents.Contains(1))
                 {
                     completedEvents.Add(1);

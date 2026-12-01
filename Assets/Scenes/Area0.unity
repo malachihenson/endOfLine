@@ -4940,7 +4940,7 @@ MonoBehaviour:
   id: 1
   startingLines: 220000004500000047000000
   endingLines: 440000004700000048000000
-  eventLines: 42000000440000004500000047000000
+  eventLines: 42000000440000004600000047000000
   eventLineTypes: 05000000060000000500000006000000
   eventData: 03000000020000000300000001000000
   stageEventNums: 020000000200000000000000
@@ -261644,8 +261644,8 @@ GameObject:
   - component: {fileID: 607607612}
   - component: {fileID: 607607613}
   - component: {fileID: 607607614}
-  - component: {fileID: 607607615}
   - component: {fileID: 607607616}
+  - component: {fileID: 607607617}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -261791,6 +261791,7 @@ MonoBehaviour:
   currentArea: 0
   moveSpeed: 3
   playerRB: {fileID: 607607614}
+  triggerCol: {fileID: 607607617}
   pi: {fileID: 607607613}
   sm: {fileID: 864785671}
   playerAnim: {fileID: 607607616}
@@ -261802,6 +261803,7 @@ MonoBehaviour:
   pm: {fileID: 1621534353}
   fishingRod: {fileID: 1759149425}
   splash: {fileID: 1973511768}
+  movementEnabled: 0
   rodEndPos: {x: 0, y: 0, z: 0}
 --- !u!114 &607607613
 MonoBehaviour:
@@ -261964,7 +261966,29 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!58 &607607615
+--- !u!95 &607607616
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607607608}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9507bdf53b47d914280ab6475181be9c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &607607617
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -261999,29 +262023,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.4
---- !u!95 &607607616
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 607607608}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9507bdf53b47d914280ab6475181be9c, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_Radius: 0.16
 --- !u!1 &611448853
 GameObject:
   m_ObjectHideFlags: 0
@@ -274206,6 +274208,7 @@ MonoBehaviour:
   KeyWalls:
   - {fileID: 152728140}
   - {fileID: 820970368}
+  tutorial: {fileID: 1618000451}
 --- !u!1 &1562992493
 GameObject:
   m_ObjectHideFlags: 0
@@ -274999,12 +275002,12 @@ MonoBehaviour:
   bm: {fileID: 542154722}
   em: {fileID: 1557275213}
   id: 0
-  startingLines: 040000001a0000001d00000021000000
-  endingLines: 1a0000001d0000002100000022000000
+  startingLines: 040000001a0000001d0000002100000048000000
+  endingLines: 1a0000001d000000210000002200000049000000
   eventLines: 1a0000001c0000001d0000001f0000002100000022000000
   eventLineTypes: 000000000200000003000000020000000300000004000000
   eventData: 000000001900000002000000190000000100000001000000
-  stageEventNums: 01000000020000000200000001000000
+  stageEventNums: 0100000002000000020000000100000000000000
   returnItem: 0
   itemToReturn: 0
   returnStage: 0
@@ -275015,7 +275018,7 @@ MonoBehaviour:
   convStage: 0
   hasTooltip: 1
   battleResult: 0
-  numStages: 4
+  numStages: 5
 --- !u!1 &1621534351
 GameObject:
   m_ObjectHideFlags: 0
@@ -277189,7 +277192,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1751966966
 RectTransform:
   m_ObjectHideFlags: 0

@@ -431,6 +431,12 @@
             "text": "Aster is staring blankly into the water...",
             "portrait": -1,
             "speed": 0.02
+        },
+        {
+            "name": "tutorial_npc_end_002",
+            "text": "The world may be chaotic, but your desire to persist remains. I have faith in you.",
+            "portrait": 0,
+            "speed": 0.02
         }
     ],
     "items": [
