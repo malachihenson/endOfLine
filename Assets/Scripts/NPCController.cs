@@ -19,11 +19,17 @@ public class NPCController : MonoBehaviour
     [SerializeField] private int itemToReturn;
     [SerializeField] private int returnStage;
     [SerializeField] private int gotStage;
+    [SerializeField] private bool quest;
+    [SerializeField] private int[] questType;
+    //0=item 1=event
+    [SerializeField] private int[] questData;
+    [SerializeField] private int[] questStage;
     [SerializeField] private GameObject tooltip;
     [SerializeField] private InventoryManager im;
     [SerializeField] private NPCManager nm;
     private int currentLine;
     private int currentEvent;
+    private int currentQuest;
     private bool inBattle = false;
     private bool nextExit = true;
     private bool skipped = false;
@@ -45,7 +51,29 @@ public class NPCController : MonoBehaviour
         if(returnItem && convStage > gotStage && !im.items.Contains(itemToReturn))
         {
             convStage = returnStage;
-            Debug.Log(convStage);
+        }
+        //it's working for now, but I have a gut feeling that this is still broken. future me, let me know, was it broken???
+        currentQuest = 0;
+        for(int i=0; i<questStage.Length; i++)
+        {
+            if(convStage > questStage[i])
+            {
+                currentQuest++;
+            }
+        }
+        if(quest)
+        {
+            if(convStage == questStage[currentQuest])
+            {
+                if(questType[currentQuest] == 0 && im.items.Contains(questData[currentQuest]))
+                {
+                    im.items.Remove(eventData[currentEvent]);
+                    convStage++;
+                } else
+                {
+                    //event check
+                }
+            }
         }
         nm.npcStages[id] = convStage;
         if(setup)

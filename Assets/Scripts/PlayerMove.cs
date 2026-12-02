@@ -114,11 +114,9 @@ public class PlayerMove : MonoBehaviour
     public void Interact(InputAction.CallbackContext InputContext)
     {
         if(!InputContext.performed) return;
-        Debug.Log(inRadius);
         switch(inRadius)
         {
             case 1:
-                
                 PrepareDBox();
                 currNPC.Activate(true);
                 break;

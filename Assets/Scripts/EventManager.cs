@@ -25,6 +25,8 @@ public class EventManager : MonoBehaviour
     EVENT TABLE
     0. keywall1 open
     1. keywall2 open (npc)
+    2. tendril1 evaporate
+    3. forest guardian slain
     */
     public void TriggerEvent(int eventID)
     {
@@ -45,6 +47,9 @@ public class EventManager : MonoBehaviour
                 {
                     completedEvents.Add(1);
                 }
+                break;
+            case 2:
+                Debug.Log("booooooom");
                 break;
         }
     }

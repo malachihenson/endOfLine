@@ -593,6 +593,294 @@
             "text": "With walls to my back and right, I've just blocked out 50% of my life's problems.",
             "portrait": 0,
             "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_001",
+            "text": "Hiya!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_002",
+            "text": "You don't see too many humans around here anymore, now do ya?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_003",
+            "text": "No, I haven't seen anyone since I got here...",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_004",
+            "text": "Is that so? Well, make yourself comfortable. Tell me how you got here. I'm Candy, by the way.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_005",
+            "text": "Nice to meet you. And, I'm not really sure. The last thing I remember is waking up beside the antenna.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_006",
+            "text": "Oh yeah? Ain't that strange...",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_007",
+            "text": "Then I met someone... I think his name was Amp, he said something about all the other people being gone...",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_008",
+            "text": "All because of some antenna? That doesn't make any sense. He said someone in town would help me figure it out.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_009",
+            "text": "Oh, well that's simple as pie to explain. You got disconnected from the server. You won't see anybody until you reconnect.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_010",
+            "text": "Huh? What server are you talking about?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_011",
+            "text": "Well, the Afterlife servers, of course!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_012",
+            "text": "I'm still confused. What do you mean by afterlife?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_013",
+            "text": "Haha, you still don't get it?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_014",
+            "text": "You're dead, honey.",
+            "portrait": 0,
+            "speed": 0.1
+        },
+        {
+            "name": "tendril_npc_01_015",
+            "text": "WHAT? How did I die?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_016",
+            "text": "Boy, I've got no darn clue how you died. It prob'ly happened decades ago at this point.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_017",
+            "text": "But when you did, your consciousness got uploaded here! To Afterlife! The happiest place beyond the mortal plane!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_018",
+            "text": "You spent a good while partying with the rest of humanity's dead, until now. You're off the map.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_019",
+            "text": "So... how do I reconnect?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_020",
+            "text": "There's the part I'm not quite sure about. Them antennas are as tricky as hell to fix, but darn reliable.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_021",
+            "text": "I'd bet that ain't the problem we're fixing to solve. You're gonna need to go to the Core if you wanna get back.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_022",
+            "text": "And where's the Core at?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_023",
+            "text": "At the center of the world. Now normally, you'd just teleport there, but that looks like it's on the fritz, too.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_024",
+            "text": "You're gonna have to hoof it. First step is leaving here.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_025",
+            "text": "There's a gate to the north of town, but it's locked. The only way to unlock it is in the server rooms.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_026",
+            "text": "Talk to the Warden, he'll help ya out. Just be careful, he's a little... eccentric.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_027",
+            "text": "He lives in a cottage east of here. You'll know when you see it.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_028",
+            "text": "One more thing. Don't forget, we're always",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_029",
+            "text": "What the hell?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_030",
+            "text": "Candy?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "tendril_npc_01_031",
+            "text": "...",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_001",
+            "text": "At last. I knew you'd come to me eventually.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_002",
+            "text": "You humans have very interesting data signatures. It's not very often one like you enters this branch of the tree.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_003",
+            "text": "Well, yeah, I haven't seen anyone here. The antenna's out.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_004",
+            "text": "Even now more than ever. Humans have never found Area 0... appealing.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_005",
+            "text": "It's unfinished, of course. An old testing zone. That's why it's locked away. Our quiet little grove... forever.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_006",
+            "text": "But you're not here to stay, are you? You come seeking something.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_007",
+            "text": "I need the key to the server rooms so I can unlock the north gate.",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_008",
+            "text": "Leaving so soon? They're all the same, aren't they?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_009",
+            "text": "No, you're far too inexperienced. The world would tear you apart. It's worse out there than it is in here.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_010",
+            "text": "There are things you must learn before the key is yours.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_011",
+            "text": "However, the first thing I must ask of you is rather personal.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_012",
+            "text": "I've developed a taste for a certain fish that lives in the western pond.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_013",
+            "text": "That fisherman, Aster, should help you. He is a fool, but he will serve for now.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_014",
+            "text": "Bring me a NullFish, and then we will speak further.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_015",
+            "text": "So you've brought the fish I seek. You've made an old bot very happy.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_016",
+            "text": "Yet you are still unprepared. I will now present to you your next task.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_017",
+            "text": "Slay the guardian of the northern grove, and then we will speak further.",
+            "portrait": 0,
+            "speed": 0.02
         }
     ],
     "items": [
