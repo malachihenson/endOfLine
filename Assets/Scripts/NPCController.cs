@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class NPCController : MonoBehaviour
@@ -52,7 +53,6 @@ public class NPCController : MonoBehaviour
         {
             convStage = returnStage;
         }
-        //it's working for now, but I have a gut feeling that this is still broken. future me, let me know, was it broken???
         currentQuest = 0;
         for(int i=0; i<questStage.Length; i++)
         {
@@ -61,7 +61,7 @@ public class NPCController : MonoBehaviour
                 currentQuest++;
             }
         }
-        if(quest)
+        if(quest && currentQuest < questStage.Length)
         {
             if(convStage == questStage[currentQuest])
             {
@@ -69,9 +69,9 @@ public class NPCController : MonoBehaviour
                 {
                     im.items.Remove(eventData[currentEvent]);
                     convStage++;
-                } else
+                } else if(questType[currentQuest] == 1 && em.completedEvents.Contains(questData[currentQuest]))
                 {
-                    //event check
+                    convStage++;
                 }
             }
         }

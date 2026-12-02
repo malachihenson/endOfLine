@@ -4,7 +4,21 @@
             "name": "Amp",
             "bricks": 10,
             "speed": 6,
-            "setback": 60
+            "setback": 60,
+            "reward": -1,
+            "rewardName": "",
+            "coins": 0,
+            "eventTrigger": -1
+        },
+        {
+            "name": "ForestGuardian",
+            "bricks": 20,
+            "speed": 8,
+            "setback": 60,
+            "reward": -1,
+            "rewardName": "",
+            "coins": 50,
+            "eventTrigger": 3
         }
     ]
 }

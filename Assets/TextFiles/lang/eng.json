@@ -881,6 +881,42 @@
             "text": "Slay the guardian of the northern grove, and then we will speak further.",
             "portrait": 0,
             "speed": 0.02
+        },
+        {
+            "name": "warden_npc_018",
+            "text": "I can sense that the forest guardian has fallen. You have proven your might as an adventurer and warrior.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_019",
+            "text": "Here is the key to the servers. Good luck to you on your journey.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_020",
+            "text": "banana",
+            "portrait": -1,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_021",
+            "text": "The Warden is unresponsive.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "guardian_npc_001",
+            "text": "FOLIAGE DISTURBANCE DETECTED!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "guardian_npc_002",
+            "text": "INITIATE PROTOCOL: DESTROY()",
+            "portrait": 0,
+            "speed": 0.02
         }
     ],
     "items": [

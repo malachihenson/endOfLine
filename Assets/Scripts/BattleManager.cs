@@ -43,6 +43,7 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private SaveManager sm;
     [SerializeField] private TextAsset encounterTable;
     [SerializeField] private InventoryManager im;
+    [SerializeField] private EventManager em;
     private bool selectedDifficulty = false;
     private bool gameOver = false;
     public bool outcome;
@@ -53,7 +54,7 @@ public class BattleManager : MonoBehaviour
     private int buildCost = 1;
     private int pushTimes = 0;
     private int buildTimes = 0;
-    private int AVSpeed = 5;
+    private int AVSpeed = 70;
     private int DVSpeed = 8;
     private int clumpSize = 2;
     private int clumpNum = 0;
@@ -73,6 +74,7 @@ public class BattleManager : MonoBehaviour
     private Encounter currentEncounter;
     private int[] itemSlots = new int[4];
     private int defenseBricks = 7;
+    public int currentBattleID;
     void Start()
     {
         battleContainer.SetActive(false);
@@ -123,7 +125,7 @@ public class BattleManager : MonoBehaviour
     }
     public void StartBattle(bool tutorial, int id)
     {
-        //eventually animate intro, for now we will have intrusive popup
+        currentBattleID = id;
         gameOver = false;
         battleContainer.SetActive(true);
         mainGame.SetActive(false);
@@ -413,6 +415,10 @@ public class BattleManager : MonoBehaviour
         globalFade.SetActive(false);
         pm.BattleReturn(outcome);
         sm.AutoSave();
+        if(currentEncounter.eventTrigger != -1)
+        {
+            em.TriggerEvent(currentEncounter.eventTrigger);
+        }
     }
     IEnumerator IncreaseCost(int type)
     {
@@ -447,6 +453,10 @@ public class BattleManager : MonoBehaviour
         public int bricks;
         public int speed;
         public int setback;
+        public int reward;
+        public string rewardName;
+        public int coins;
+        public int eventTrigger;
     }
     [System.Serializable]
     public class AllEncounters

@@ -7,6 +7,7 @@ public class EventManager : MonoBehaviour
     public List<int> completedEvents = new List<int>();
     [SerializeField] private KeyWall[] KeyWalls;
     [SerializeField] private NPCController tutorial;
+    [SerializeField] private NPCController warden;
     void Start()
     {
         if(completedEvents.Count > 0)
@@ -27,6 +28,10 @@ public class EventManager : MonoBehaviour
     1. keywall2 open (npc)
     2. tendril1 evaporate
     3. forest guardian slain
+    4. warden teleport
+    5. server door 1
+    6. server door 2
+    7. server door 3
     */
     public void TriggerEvent(int eventID)
     {
@@ -50,6 +55,13 @@ public class EventManager : MonoBehaviour
                 break;
             case 2:
                 Debug.Log("booooooom");
+                break;
+            case 3:
+                //
+                break;
+            case 4:
+                warden.gameObject.transform.position = new Vector3(148.7f, 29.5f, 0);
+                warden.convStage = 6;
                 break;
         }
     }
