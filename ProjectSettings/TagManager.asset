@@ -9,6 +9,8 @@ TagManager:
   - FishingZone
   - Door
   - Chest
+  - Station
+  - DoorSwitch
   layers:
   - Default
   - TransparentFX

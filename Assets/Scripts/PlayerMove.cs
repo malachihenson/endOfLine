@@ -60,13 +60,13 @@ public class PlayerMove : MonoBehaviour
                 realSpeed = moveSpeed;
             } else
             {
-                realSpeed = moveSpeed * 2;
+                realSpeed = moveSpeed * 1.5f;
             }
         } else
         {
             if(autoSprint)
             {
-                realSpeed = moveSpeed * 2;
+                realSpeed = moveSpeed * 1.5f;
             } else
             {
                 realSpeed = moveSpeed;
@@ -181,6 +181,14 @@ public class PlayerMove : MonoBehaviour
                     currentChest.loot.RemoveAt(0);
                     currentChest.cm.taken[currentChest.id] = true;
                 }
+                break;
+            case 6:
+                Station currStation = currObj.GetComponent<Station>();
+                currStation.Activate();
+                em.TriggerEvent(currStation.eventTrigger);
+                break;
+            case 7:
+                em.TriggerEvent(currObj.GetComponent<DoorSwitch>().eventTrigger);
                 break;
         }
     }
@@ -304,6 +312,14 @@ public class PlayerMove : MonoBehaviour
                 break;
             case "Chest":
                 inRadius = 5;
+                currObj = other.gameObject;
+                break;
+            case "Station":
+                inRadius = 6;
+                currObj = other.gameObject;
+                break;
+            case "DoorSwitch":
+                inRadius = 7;
                 currObj = other.gameObject;
                 break;
         }

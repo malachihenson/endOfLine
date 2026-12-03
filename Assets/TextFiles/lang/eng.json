@@ -903,7 +903,7 @@
         {
             "name": "warden_npc_021",
             "text": "The Warden is unresponsive.",
-            "portrait": 0,
+            "portrait": -1,
             "speed": 0.02
         },
         {
@@ -917,7 +917,80 @@
             "text": "INITIATE PROTOCOL: DESTROY()",
             "portrait": 0,
             "speed": 0.02
+        },
+        {
+            "name": "warden_npc_022",
+            "text": "Greetings.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_023",
+            "text": "What are you doing here?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_024",
+            "text": "Why, making sure you don't make the worst mistake of your life, of course!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_025",
+            "text": "Did you really think that bringing me a fish and killing a simple bot would make you ready for the outside world?",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_026",
+            "text": "Yes?",
+            "portrait": 1,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_027",
+            "text": "Ohohoho! You really are doomed to fail! Even the forest guardian you killed knew that the best things come in threes.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_028",
+            "text": "You've done two of your tasks, and now there's only one left! It's a very simple task, too.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_029",
+            "text": "In order to pass through the gate, you have to get through me!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_030",
+            "text": "I may have ... underestimated you.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_031",
+            "text": "You're now ready. I may not live to see this world reunified, but know that my support lives with you forever.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_032",
+            "text": "Thank you.",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "warden_npc_033",
+            "text": "I knew you weren't ready. I'll be here when you've gathered some real fighting spirit.",
+            "portrait": 0,
+            "speed": 0.02
         }
+        
     ],
     "items": [
         {

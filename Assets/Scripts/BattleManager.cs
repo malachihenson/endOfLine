@@ -54,7 +54,7 @@ public class BattleManager : MonoBehaviour
     private int buildCost = 1;
     private int pushTimes = 0;
     private int buildTimes = 0;
-    private int AVSpeed = 70;
+    private int AVSpeed = 5;
     private int DVSpeed = 8;
     private int clumpSize = 2;
     private int clumpNum = 0;

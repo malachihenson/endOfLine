@@ -8,6 +8,9 @@ public class EventManager : MonoBehaviour
     [SerializeField] private KeyWall[] KeyWalls;
     [SerializeField] private NPCController tutorial;
     [SerializeField] private NPCController warden;
+    [SerializeField] private GameObject[] doorSwitches;
+    [SerializeField] private Sprite switchOn;
+    private int[] gateStates = {0, 0, 0};
     void Start()
     {
         if(completedEvents.Count > 0)
@@ -30,8 +33,12 @@ public class EventManager : MonoBehaviour
     3. forest guardian slain
     4. warden teleport
     5. server door 1
-    6. server door 2
-    7. server door 3
+    6. server door 1.5
+    7. server door 2
+    8. server door 2.5
+    9. server door 3
+    10. server door 3.5
+    11. gate open
     */
     public void TriggerEvent(int eventID)
     {
@@ -40,29 +47,73 @@ public class EventManager : MonoBehaviour
         {
             case 0:
                 KeyWalls[0].gameObject.SetActive(false);
-                if(!completedEvents.Contains(0)) {
-                    completedEvents.Add(0);
-                }
                 break;
             case 1:
                 KeyWalls[1].gameObject.SetActive(false);
                 tutorial.convStage = 4;
                 tutorial.Activate(false);
-                if(!completedEvents.Contains(1))
-                {
-                    completedEvents.Add(1);
-                }
                 break;
             case 2:
-                Debug.Log("booooooom");
+                //evaporate anim
                 break;
             case 3:
-                //
+                //destroy sprite
                 break;
             case 4:
-                warden.gameObject.transform.position = new Vector3(148.7f, 29.5f, 0);
+                warden.gameObject.transform.localPosition = new Vector3(148.7f, 29.5f, 0);
                 warden.convStage = 6;
                 break;
+            case 5:
+                gateStates[0]++;
+                doorSwitches[5].GetComponent<SpriteRenderer>().sprite = switchOn;
+                if(gateStates[0] == 2)
+                {
+                    KeyWalls[2].gameObject.SetActive(false);
+                }
+                break;
+            case 6:
+                gateStates[0]++;
+                doorSwitches[4].GetComponent<SpriteRenderer>().sprite = switchOn;
+                if(gateStates[0] == 2)
+                {
+                    KeyWalls[2].gameObject.SetActive(false);
+                }
+                break;
+            case 7:
+                gateStates[1]++;
+                doorSwitches[3].GetComponent<SpriteRenderer>().sprite = switchOn;
+                if(gateStates[1] == 2)
+                {
+                    KeyWalls[3].gameObject.SetActive(false);
+                }
+                break;
+            case 8:
+                gateStates[1]++;
+                doorSwitches[2].GetComponent<SpriteRenderer>().sprite = switchOn;
+                if(gateStates[1] == 2)
+                {
+                    KeyWalls[3].gameObject.SetActive(false);
+                }
+                break;
+            case 9:
+                gateStates[2]++;
+                doorSwitches[1].GetComponent<SpriteRenderer>().sprite = switchOn;
+                if(gateStates[2] == 2)
+                {
+                    KeyWalls[4].gameObject.SetActive(false);
+                }
+                break;
+            case 10:
+                gateStates[2]++;
+                doorSwitches[0].GetComponent<SpriteRenderer>().sprite = switchOn;
+                if(gateStates[2] == 2)
+                {
+                    KeyWalls[4].gameObject.SetActive(false);
+                }
+                break;
+        }
+        if(!completedEvents.Contains(eventID)) {
+            completedEvents.Add(eventID);
         }
     }
 }
