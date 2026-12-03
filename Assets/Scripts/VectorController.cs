@@ -64,12 +64,16 @@ public class VectorController : MonoBehaviour
         {
             transform.position += Vector3.down * setback;
         }
-        if(currentVariant == 1)
-        {
-            StartCoroutine(Freeze());
-        } 
-        bs.bricks.Remove(col.gameObject);
-        Destroy(col.gameObject);
+        switch(currentVariant) {
+            case 1:
+                StartCoroutine(Freeze());
+                break;
+        }
+        col.gameObject.GetComponent<BrickController>().health--;
+        if(col.gameObject.GetComponent<BrickController>().health == 0) {
+            bs.bricks.Remove(col.gameObject);
+            Destroy(col.gameObject);
+        }
     }
     public void EndGame()
     {

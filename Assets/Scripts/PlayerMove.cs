@@ -9,7 +9,7 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float moveSpeed;
     [SerializeField] private Rigidbody2D playerRB;
     [SerializeField] private CircleCollider2D triggerCol;
-    [SerializeField] private PlayerInput pi;
+    public PlayerInput pi;
     [SerializeField] private SettingsManager sm;
     [SerializeField] private Animator playerAnim;
     [SerializeField] private InventoryManager im;
@@ -20,6 +20,7 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private PauseManager pm;
     [SerializeField] private GameObject fishingRod;
     [SerializeField] private GameObject splash;
+    [SerializeField] private ShopManager shm;
     private InputAction moveAction;
     private InputAction sprintAction;
     private int inRadius = 0;
@@ -110,7 +111,8 @@ public class PlayerMove : MonoBehaviour
     4: inventory
     5: battle(tutorial)
     6: fishing dialog box
-    7: chest exit*/
+    7: chest exit
+    8: shop*/
     public void Interact(InputAction.CallbackContext InputContext)
     {
         if(!InputContext.performed) return;
@@ -208,7 +210,7 @@ public class PlayerMove : MonoBehaviour
                         {
                             em.TriggerEvent(currObj.GetComponent<KeyWall>().eventID);
                         }
-                        ExitDBox(false);
+                        ExitDBox(0);
                         break;
                 }
                 break;
@@ -228,12 +230,15 @@ public class PlayerMove : MonoBehaviour
                     StartCoroutine(FishingEnd());
                 } else
                 {
-                    ExitDBox(false);
+                    ExitDBox(0);
                 }
                 break;
             case 7:
-                ExitDBox(false);
+                ExitDBox(0);
                 currObj.GetComponent<Chest>().ToggleChest(false);
+                break;
+            case 8:
+                shm.SelectItem();
                 break;
         }
     }
@@ -252,6 +257,9 @@ public class PlayerMove : MonoBehaviour
             case 4:
                 im.ToggleInv();
                 pi.SwitchCurrentActionMap("Player");
+                break;
+            case 8:
+                shm.ToggleShop();
                 break;
         }
     }
@@ -273,6 +281,21 @@ public class PlayerMove : MonoBehaviour
                 } else if(InputContext.ReadValue<Vector2>().x < 0)
                 {
                     im.ChangeSelection(2);
+                }
+                break;
+            case 8:
+                if(InputContext.ReadValue<Vector2>().y > 0)
+                {
+                    shm.ChangeSelection(1);
+                } else if(InputContext.ReadValue<Vector2>().y < 0)
+                {
+                    shm.ChangeSelection(0);
+                } else if(InputContext.ReadValue<Vector2>().x > 0)
+                {
+                    shm.ChangeSelection(3);
+                } else if(InputContext.ReadValue<Vector2>().x < 0)
+                {
+                    shm.ChangeSelection(2);
                 }
                 break;
         }
@@ -361,18 +384,24 @@ public class PlayerMove : MonoBehaviour
         pi.SwitchCurrentActionMap("UI");
         context = 1;
     }
-    public void ExitDBox(bool battle)
+    public void ExitDBox(int type)
     {
         dr.ToggleBox(false);
-        if(!battle)
+        switch(type)
         {
-            movementEnabled = true;
-            pi.SwitchCurrentActionMap("Player");
-            context = 0;
-        } else
-        {
-            pi.SwitchCurrentActionMap("UI");
-            context = 5;
+            case 0:
+                movementEnabled = true;
+                pi.SwitchCurrentActionMap("Player");
+                context = 0;
+                break;
+            case 1:
+                pi.SwitchCurrentActionMap("UI");
+                context = 5;
+                break;
+            case 2:
+                pi.SwitchCurrentActionMap("UI");
+                context = 8;
+                break;
         }
     }
     public void AnnounceItem(int id)

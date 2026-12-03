@@ -4,6 +4,7 @@ public class BrickController : MonoBehaviour
 {
     public int variant;
     private RectTransform rt;
+    public int health;
     void Start()
     {
         

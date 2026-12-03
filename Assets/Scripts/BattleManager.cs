@@ -54,8 +54,8 @@ public class BattleManager : MonoBehaviour
     private int buildCost = 1;
     private int pushTimes = 0;
     private int buildTimes = 0;
-    private int AVSpeed = 5;
-    private int DVSpeed = 8;
+    private float AVSpeed = 5;
+    private float DVSpeed = 8;
     private int clumpSize = 2;
     private int clumpNum = 0;
     private int challengeValue = 0;
@@ -75,6 +75,7 @@ public class BattleManager : MonoBehaviour
     private int[] itemSlots = new int[4];
     private int defenseBricks = 7;
     public int currentBattleID;
+    private int headStart;
     void Start()
     {
         battleContainer.SetActive(false);
@@ -126,6 +127,7 @@ public class BattleManager : MonoBehaviour
     public void StartBattle(bool tutorial, int id)
     {
         currentBattleID = id;
+        currentEncounter = allEncounters.encounters[id];
         gameOver = false;
         battleContainer.SetActive(true);
         mainGame.SetActive(false);
@@ -152,11 +154,9 @@ public class BattleManager : MonoBehaviour
         UpdateCostText();
         challengesSolved = 0;
         ApplyItems();
-        currentEncounter = allEncounters.encounters[id];
         attackSpawner.SpawnBrick(currentEncounter.bricks);
         defenseSpawner.SpawnBrick(defenseBricks);
         enemyName = currentEncounter.name;
-        DVSpeed = currentEncounter.speed;
         enemyNameText.text = enemyName;
         DVController.setback = currentEncounter.setback;
         pushTimes = 0;
@@ -177,6 +177,9 @@ public class BattleManager : MonoBehaviour
         itemSlots[3] = im.slot4;
         //reset all related values here
         defenseBricks = 7;
+        headStart = 0;
+        AVSpeed = 5.0f;
+        DVSpeed = currentEncounter.speed;
         defenseSpawner.chances.Clear();
         defenseSpawner.variants.Clear();
         for(int i=0; i<4; i++)
@@ -189,6 +192,19 @@ public class BattleManager : MonoBehaviour
                 case 10:
                     defenseSpawner.chances.Add(15);
                     defenseSpawner.variants.Add(1);
+                    break;
+                case 11:
+                    DVSpeed *= 0.95f;
+                    break;
+                case 12:
+                    AVSpeed *= 1.05f;
+                    break;
+                case 13:
+                    defenseSpawner.chances.Add(15);
+                    defenseSpawner.variants.Add(2);
+                    break;
+                case 14:
+                    headStart += 1;
                     break;
             }
         }
@@ -328,6 +344,7 @@ public class BattleManager : MonoBehaviour
         yield return new WaitForSeconds(5);
         SyncVectors();
         AVController.BeginPath();
+        yield return new WaitForSeconds(headStart);
         DVController.BeginPath();
     }
     IEnumerator StartTutorial()

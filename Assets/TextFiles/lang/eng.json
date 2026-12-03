@@ -989,75 +989,132 @@
             "text": "I knew you weren't ready. I'll be here when you've gathered some real fighting spirit.",
             "portrait": 0,
             "speed": 0.02
+        },
+        {
+            "name": "shopkeeper_npc_01_001",
+            "text": "Welcome!",
+            "portrait": 0,
+            "speed": 0.02
+        },
+        {
+            "name": "shopkeeper_npc_01_002",
+            "text": "(Finally, someone with some coins...)",
+            "portrait": 0,
+            "speed": 0.02
         }
-        
     ],
     "items": [
         {
             "name": "TestBanana",
             "description": "A banana. For secret testing purposes.",
             "type": 0,
-            "id": 0
+            "id": 0,
+            "price": 10000
         },
         {
             "name": "TestBanana2",
             "description": "A second banana. For even more secret testing purposes.",
             "type": 1,
-            "id": 1
+            "id": 1,
+            "price": 500000
         },
         {
             "name": "Server Key",
             "description": "Unlocks the door to the Area 0 servers.",
             "type": 1,
-            "id": 2
+            "id": 2,
+            "price": 0
         },
         {
             "name": "Fishing Rod",
             "description": "Use near water to catch fish!",
             "type": 1,
-            "id": 3
+            "id": 3,
+            "price": 0
         },
         {
             "name": "IntFish",
             "description": "Travels in whole-numbered groups.",
             "type": 1,
-            "id": 4
+            "id": 4,
+            "price": 30
         },
         {
             "name": "FloatFish",
             "description": "Travels in floating-point numbered groups. Good thing you found a whole one.",
             "type": 1,
-            "id": 5
+            "id": 5,
+            "price": 30
         },
         {
             "name": "BoolFish",
             "description": "Either exists, or does not. When it exists, it swims alone.",
             "type": 1,
-            "id": 6
+            "id": 6,
+            "price": 30
         },
         {
             "name": "NullFish",
             "description": "A fish, but not a fish. The favorite of a certain townsperson.",
             "type": 1,
-            "id": 7
+            "id": 7,
+            "price": 40
         },
         {
             "name": "BananaFish",
             "description": "An extremely rare fish only found in perfect water conditions.",
             "type": 1,
-            "id": 8
+            "id": 8,
+            "price": 2500
         },
         {
             "name": "PaperBricks",
             "description": "Weak, but better than nothing. Adds 2 layers of defense to your firewall.",
             "type": 0,
-            "id": 9
+            "id": 9,
+            "price": 100
         },
         {
             "name": "BreathMint",
             "description": "Probably won't save your life. Adds a 15% chance for defense layers to freeze your opponent.",
             "type": 0,
-            "id": 10
+            "id": 10,
+            "price": 125
+        },
+        {
+            "name": "LeafToken",
+            "description": "It's a shiny green piece of metal. Slows enemies by 5%.",
+            "type": 0,
+            "id": 11,
+            "price": 200
+        },
+        {
+            "name": "FireToken",
+            "description": "It's a shiny red piece of metal. Speeds up your vector by 5%.",
+            "type": 0,
+            "id": 12,
+            "price": 200
+        },
+        {
+            "name": "MaskingTape",
+            "description": "Pretty weak. Adds a 15% chance for defense layers to become hardened, taking 2 hits to break.",
+            "type": 0,
+            "id": 13,
+            "price": 150
+        },
+        {
+            "name": "FlipPhone",
+            "description": "It's pretty slow. Gives you a 1 second head start in battle.",
+            "type": 0,
+            "id": 14,
+            "price": 150
+        },
+        {
+            "name": "Area0Map",
+            "description": "A map of Area 0. Could be useful.",
+            "type": 1,
+            "id": 15,
+            "price": 100
         }
     ]
 }

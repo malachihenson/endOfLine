@@ -53,6 +53,11 @@ public class BrickSpawner : MonoBehaviour
                 brick.GetComponent<Image>().sprite = brickSprites[(brickVariant * 2) + 1];
                 nextBrickType = 0;
             }
+            if(brickVariant == 2) {
+                brick.GetComponent<BrickController>().health = 2;
+            } else {
+                brick.GetComponent<BrickController>().health = 1;
+            }
             brick.transform.parent = this.transform;
             brick.transform.localScale = Vector3.one;
             if(flipped)

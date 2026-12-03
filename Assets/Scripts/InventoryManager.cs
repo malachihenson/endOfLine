@@ -44,12 +44,15 @@ public class InventoryManager : MonoBehaviour
     private int prevItemType;
     private bool canRemove;
     public int coins;
+    void Awake()
+    {
+        allItems = JsonUtility.FromJson<InventoryItems>(langFiles[sm.language].text);
+    }
     void Start()
     {
         //items.Add(2);
         invContainer.SetActive(false);
         loadoutContainer.SetActive(false);
-        allItems = JsonUtility.FromJson<InventoryItems>(langFiles[sm.language].text);
     }
     void Update()
     {
@@ -600,6 +603,7 @@ public class Item
     2: nothing*/
     public int type;
     public int id;
+    public int price;
 }
 [System.Serializable]
 public class InventoryItems
