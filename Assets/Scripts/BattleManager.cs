@@ -3,6 +3,8 @@ using UnityEngine.UI;
 using System.Collections;
 using TMPro;
 using System;
+using System.IO;
+using System.Collections.Generic;
 public class BattleManager : MonoBehaviour
 {
     [SerializeField] private GameObject battleContainer;
@@ -44,6 +46,15 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private TextAsset encounterTable;
     [SerializeField] private InventoryManager im;
     [SerializeField] private EventManager em;
+    [SerializeField] private GameObject fileViewer;
+    [SerializeField] private TextMeshProUGUI filePath;
+    [SerializeField] private Image fileButton;
+    [SerializeField] private Sprite openSprite;
+    [SerializeField] private Sprite closedSprite;
+    [SerializeField] private GameObject folderPrefab;
+    [SerializeField] private GameObject killPrefab;
+    [SerializeField] private TextMeshProUGUI fileTimer;
+    private bool accessEnabled;
     private bool selectedDifficulty = false;
     private bool gameOver = false;
     public bool outcome;
@@ -54,7 +65,7 @@ public class BattleManager : MonoBehaviour
     private int buildCost = 1;
     private int pushTimes = 0;
     private int buildTimes = 0;
-    private float AVSpeed = 5;
+    private float AVSpeed = 50;
     private float DVSpeed = 8;
     private int clumpSize = 2;
     private int clumpNum = 0;
@@ -76,6 +87,18 @@ public class BattleManager : MonoBehaviour
     private int defenseBricks = 7;
     public int currentBattleID;
     private int headStart;
+    private List<Folder> baseFolders = new List<Folder>();
+    private List<Folder> currentFolders = new List<Folder>();
+    private List<Folder> allFolders = new List<Folder>();
+    private List<int> currentPath = new List<int>();
+    private int currBreadth = 0;
+    private int folderId = 0;
+    private string[] folderNames = {"system", "user", "test", "Hidden", "Secret", "admin", "Empty", "Broken", "Code", "src", "lib", "temp", "Data", "Remove", "Ignore", "bin", "Security", "Documents", "Protocols", "Events", "Logs", "Public", "wip", "Todo", "All", "None", "Important", "Shared", "Sensitive", "TimeIsRunningOut", "DoNotTouch"};
+    private Folder currFolder;
+    private float fileTime;
+    private bool timeActive = false;
+    private float startTime = 0;
+    private GameObject killCode;
     void Start()
     {
         battleContainer.SetActive(false);
@@ -100,7 +123,8 @@ public class BattleManager : MonoBehaviour
         if(attackVector.localPosition.y >= 100 && gameOver == false)
         {
             gameOver = true;
-            GameOver(1);
+            accessEnabled = true;
+            fileButton.sprite = openSprite;
         }
         if(defenseVector.localPosition.y <= -100 && gameOver == false)
         {
@@ -123,11 +147,28 @@ public class BattleManager : MonoBehaviour
         {
             buildButton.enabled = true;
         }
+        if(timeActive)
+        {
+            fileTimer.text = Math.Round(fileTime - (Time.time - startTime), 2).ToString();
+            if(Time.time - startTime > fileTime)
+            {
+                CloseFiles();
+                attackVector.localPosition = new Vector3(0, -100, 0);
+                attackSpawner.SpawnBrick((int)Math.Floor(currentEncounter.bricks/1.5f));
+                timeActive = false;
+                accessEnabled = false;
+                fileButton.sprite = closedSprite;
+                gameOver = false;
+            }
+        }
     }
     public void StartBattle(bool tutorial, int id)
     {
+        accessEnabled = false;
         currentBattleID = id;
         currentEncounter = allEncounters.encounters[id];
+        GenerateFiles(null);
+        AddKillCode();
         gameOver = false;
         battleContainer.SetActive(true);
         mainGame.SetActive(false);
@@ -137,6 +178,7 @@ public class BattleManager : MonoBehaviour
         topBar.SetActive(false);
         tutorialWindow.SetActive(false);
         lm.gameObject.SetActive(false);
+        fileViewer.SetActive(false);
         for(int i=0; i<challenges.Length; i++)
         {
             challenges[i].SetActive(false);
@@ -169,6 +211,139 @@ public class BattleManager : MonoBehaviour
             StartCoroutine(StartAttack());
         }
     }
+    private void GenerateFiles(Folder parentFolder)
+    {
+        if(!parentFolder)
+        {
+            folderId = 0;
+            baseFolders.Clear();
+        }
+        if(currentEncounter.breadth > 1)
+        {
+            currBreadth = UnityEngine.Random.Range(currentEncounter.breadth - 1, currentEncounter.breadth + 1);
+        } else
+        {
+            currBreadth = 1;
+        }
+        for(int i=0; i<currBreadth; i++)
+        {
+            GameObject currFileObj = Instantiate(folderPrefab, new Vector3(0, 0, 0), transform.rotation);
+            currFileObj.transform.SetParent(fileViewer.transform, false);
+            if(i<6)
+            {
+                currFileObj.GetComponent<RectTransform>().anchoredPosition = new Vector2(-150 + (60 * i), 40);
+            } else if(i<12)
+            {
+                //will these ever be implemented? not entirely sure, but I want to.
+            } else
+            {
+                //ditto.
+            }
+            if(parentFolder) {
+                currFileObj.SetActive(false);
+            } 
+            currFolder = currFileObj.GetComponent<Folder>();
+            currFolder.bm = gameObject.GetComponent<BattleManager>();
+            allFolders.Add(currFolder);
+            currFolder.id = folderId;
+            currFolder.containsKill = false;
+            currFolder.InitButton();
+            currFolder.folderName = folderNames[UnityEngine.Random.Range(0, folderNames.Length)];
+            currFolder.nameText.text = currFolder.folderName;
+            if(!parentFolder)
+            {
+                baseFolders.Add(currFolder);
+                currFolder.depth = 0;
+            } else
+            {
+                parentFolder.children.Add(currFolder);
+                currFolder.parent = parentFolder;
+                currFolder.depth = parentFolder.depth + 1;
+            }
+            folderId++;
+            if(currFolder.depth < currentEncounter.depth - 1)
+            {
+                GenerateFiles(currFolder);
+            }
+        }
+    }
+    private void AddKillCode()
+    {
+        currentFolders = baseFolders;
+        for(int i=0; i<currentEncounter.depth; i++)
+        {
+            currFolder = currentFolders[UnityEngine.Random.Range(0, baseFolders.Count)];
+            currentFolders = currFolder.children;
+        }
+        killCode = Instantiate(killPrefab, new Vector3(0, 0, 0), transform.rotation);
+        killCode.transform.SetParent(fileViewer.transform, true);
+        killCode.GetComponent<RectTransform>().anchoredPosition = new Vector2(-150, 40);
+        killCode.GetComponent<RectTransform>().localScale = new Vector3(1, 1, 1);
+        killCode.GetComponent<Button>().onClick.AddListener(() => KillProcess());
+        killCode.gameObject.SetActive(false);
+        currFolder.containsKill = true;
+        currFolder.kill = killCode;
+    }
+    public void GoToFile(int fileId, bool reverse)
+    {
+        if(!reverse && fileId != -1)
+        {
+            currentPath.Add(fileId);
+        }
+        for(int i=0; i<allFolders.Count; i++)
+        {
+            killCode.SetActive(false);
+            allFolders[i].gameObject.SetActive(false);
+        }
+        filePath.text = "/Home/";
+        if(fileId >= 0)
+        {
+            for(int i=0; i<currentPath.Count; i++)
+            {
+                filePath.text += allFolders[currentPath[i]].folderName + "/";
+            }
+            if(allFolders[fileId].children.Count > 0)
+            {
+                for(int i=0; i<allFolders[fileId].children.Count; i++)
+                {
+                    allFolders[fileId].children[i].gameObject.SetActive(true);
+                }
+            }
+            if(allFolders[fileId].containsKill)
+            {
+                allFolders[fileId].kill.SetActive(true);
+            }
+        } else
+        {
+            for(int i=0; i<baseFolders.Count; i++)
+            {
+                baseFolders[i].gameObject.SetActive(true);
+            }
+        }
+    }
+    public void GoBack()
+    {
+        if(currentPath.Count > 0)
+        {
+            currentPath.RemoveAt(currentPath.Count - 1);
+            if(currentPath.Count > 0)
+            {
+                GoToFile(currentPath[currentPath.Count - 1], true);
+            } else
+            {
+                GoToFile(-1, true);
+            }
+        }
+    }
+    public void CloseFiles()
+    {
+        fileViewer.SetActive(false);
+    }
+    public void KillProcess()
+    {
+        CloseFiles();
+        GameOver(1);
+    }
     private void ApplyItems()
     {
         itemSlots[0] = im.slot1;
@@ -178,7 +353,7 @@ public class BattleManager : MonoBehaviour
         //reset all related values here
         defenseBricks = 7;
         headStart = 0;
-        AVSpeed = 5.0f;
+        AVSpeed = 50.0f;
         DVSpeed = currentEncounter.speed;
         defenseSpawner.chances.Clear();
         defenseSpawner.variants.Clear();
@@ -463,6 +638,18 @@ public class BattleManager : MonoBehaviour
         }
         UpdateCostText();
     }
+    public void AccessFiles()
+    {
+        if(accessEnabled)
+        {
+            fileTime = 5.0f;
+            timeActive = true;
+            startTime = Time.time;
+            currentPath.Clear();
+            fileViewer.SetActive(true);
+            GoToFile(-1, false);
+        }
+    }
     [System.Serializable]
     public class Encounter
     {
@@ -474,6 +661,8 @@ public class BattleManager : MonoBehaviour
         public string rewardName;
         public int coins;
         public int eventTrigger;
+        public int depth;
+        public int breadth;
     }
     [System.Serializable]
     public class AllEncounters

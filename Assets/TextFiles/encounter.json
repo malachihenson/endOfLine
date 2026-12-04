@@ -8,7 +8,9 @@
             "reward": -1,
             "rewardName": "",
             "coins": 0,
-            "eventTrigger": -1
+            "eventTrigger": -1,
+            "depth": 3,
+            "breadth": 1
         },
         {
             "name": "ForestGuardian",
@@ -18,7 +20,9 @@
             "reward": -1,
             "rewardName": "",
             "coins": 50,
-            "eventTrigger": 3
+            "eventTrigger": 3,
+            "depth": 2,
+            "breadth": 2
         },
         {
             "name": "Warden",
@@ -28,7 +32,9 @@
             "reward": -1,
             "rewardName": "",
             "coins": 250,
-            "eventTrigger": 11
+            "eventTrigger": 11,
+            "depth": 2,
+            "breadth": 3
         }
     ]
 }

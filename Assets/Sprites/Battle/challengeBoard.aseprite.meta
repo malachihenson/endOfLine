@@ -146,6 +146,27 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: Frame_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 204
+      width: 384
+      height: 192
+    spriteID: 7250cee93dd285a43a87b0ece0531c09
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 204}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
@@ -161,7 +182,7 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: challengeBoard
+    - name: Frame_0
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
@@ -170,6 +191,15 @@ ScriptedImporter:
         width: 384
         height: 192
       spriteId: ccb5b0ce61e01984195570c02c6ef4a0
+    - name: Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 384
+        height: 192
+      spriteId: 7250cee93dd285a43a87b0ece0531c09
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -178,5 +208,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 512, y: 256}
+  previousTextureSize: {x: 512, y: 512}
   canvasSize: {x: 384, y: 192}

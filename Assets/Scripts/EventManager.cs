@@ -10,6 +10,7 @@ public class EventManager : MonoBehaviour
     [SerializeField] private NPCController warden;
     [SerializeField] private GameObject[] doorSwitches;
     [SerializeField] private Sprite switchOn;
+    [SerializeField] private GameObject endWall;
     private int[] gateStates = {0, 0, 0};
     void Start()
     {
@@ -110,6 +111,10 @@ public class EventManager : MonoBehaviour
                 {
                     KeyWalls[4].gameObject.SetActive(false);
                 }
+                break;
+            case 11:
+                //old man destroy!
+                endWall.SetActive(false);
                 break;
         }
         if(!completedEvents.Contains(eventID)) {
