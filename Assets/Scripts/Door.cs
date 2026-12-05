@@ -9,6 +9,7 @@ public class Door : MonoBehaviour
     public int exitDir;
     public bool askMode;
     private Vector3 exitVector;
+    public bool locked;
     void Start()
     {
         

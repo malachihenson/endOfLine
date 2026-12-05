@@ -54,6 +54,10 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private GameObject folderPrefab;
     [SerializeField] private GameObject killPrefab;
     [SerializeField] private TextMeshProUGUI fileTimer;
+    [SerializeField] private EncounterZone[] zones;
+    [SerializeField] private Image opponent;
+    [SerializeField] private Sprite[] opponentSprites;   
+    public int currentZone = -1;
     private bool accessEnabled;
     private bool selectedDifficulty = false;
     private bool gameOver = false;
@@ -165,6 +169,7 @@ public class BattleManager : MonoBehaviour
     public void StartBattle(bool tutorial, int id)
     {
         accessEnabled = false;
+        fileButton.sprite = closedSprite;
         currentBattleID = id;
         currentEncounter = allEncounters.encounters[id];
         GenerateFiles(null);
@@ -179,6 +184,7 @@ public class BattleManager : MonoBehaviour
         tutorialWindow.SetActive(false);
         lm.gameObject.SetActive(false);
         fileViewer.SetActive(false);
+        opponent.sprite = opponentSprites[id];
         for(int i=0; i<challenges.Length; i++)
         {
             challenges[i].SetActive(false);
@@ -216,7 +222,15 @@ public class BattleManager : MonoBehaviour
         if(!parentFolder)
         {
             folderId = 0;
+            for(int i=0; i<allFolders.Count; i++)
+            {
+                Destroy(allFolders[i].gameObject);
+            }
+            Destroy(killCode);
             baseFolders.Clear();
+            allFolders.Clear();
+            currentPath.Clear();
+            currentFolders.Clear();
         }
         if(currentEncounter.breadth > 1)
         {
@@ -343,6 +357,7 @@ public class BattleManager : MonoBehaviour
     {
         CloseFiles();
         GameOver(1);
+        timeActive = false;
     }
     private void ApplyItems()
     {
@@ -610,6 +625,10 @@ public class BattleManager : MonoBehaviour
         if(currentEncounter.eventTrigger != -1)
         {
             em.TriggerEvent(currentEncounter.eventTrigger);
+        }
+        if(currentZone != -1)
+        {
+            zones[currentZone].timePaused = false;
         }
     }
     IEnumerator IncreaseCost(int type)

@@ -164,7 +164,15 @@ public class PlayerMove : MonoBehaviour
                 Door currentDoor = currObj.GetComponent<Door>();
                 if(currentDoor.askMode)
                 {
-                    currentDoor.OpenDoor();
+                    if(currentDoor.locked)
+                    {
+                        dr.ToggleBox(true);
+                        pi.SwitchCurrentActionMap("UI");
+                        dr.CustomRender("The door is locked.");
+                    } else
+                    {
+                        currentDoor.OpenDoor();
+                    }
                 }
                 break;
             case 5:
@@ -352,27 +360,40 @@ public class PlayerMove : MonoBehaviour
     {
         if(inRadius == 1)
         {
-            currNPC.ToggleTooltip(false);
+            if(currNPC)
+            {
+                if(currNPC.hasTooltip)
+                {
+                    currNPC.ToggleTooltip(false);
+                }
+            }
+            currNPC = null;
         }
         inRadius = 0;
     }
     public void BattleReturn(bool outcome)
     {
         inRadius = 1;
-        currNPC.ToggleTooltip(false);
-        if(currNPC.convStage < currNPC.numStages - 1)
+        if(currNPC)
         {
-            currNPC.battleResult = outcome;
-            if(outcome)
+            currNPC.ToggleTooltip(false);
+            if(currNPC.convStage < currNPC.numStages - 1)
             {
-                currNPC.convStage += 1;
+                currNPC.battleResult = outcome;
+                if(outcome)
+                {
+                    currNPC.convStage += 1;
+                } else
+                {
+                    currNPC.convStage += 2;
+                }
+                pi.SwitchCurrentActionMap("UI");
+                PrepareDBox();
+                currNPC.Activate(true);
             } else
             {
-                currNPC.convStage += 2;
+                pi.SwitchCurrentActionMap("Player");
             }
-            pi.SwitchCurrentActionMap("UI");
-            PrepareDBox();
-            currNPC.Activate(true);
         } else
         {
             pi.SwitchCurrentActionMap("Player");

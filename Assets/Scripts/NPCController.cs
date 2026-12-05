@@ -162,12 +162,14 @@ public class NPCController : MonoBehaviour
                 {
                     case 0:
                         inBattle = true;
+                        bm.currentZone = -1;
                         bm.StartBattle(true, 0);
                         pi.SwitchCurrentActionMap("UI");
                         pm.context = 2;
                         break;
                     case 1:
                         inBattle = true;
+                        bm.currentZone = -1;
                         bm.StartBattle(false, eventData[currentEvent]);
                         pi.SwitchCurrentActionMap("UI");
                         pm.context = 5;
