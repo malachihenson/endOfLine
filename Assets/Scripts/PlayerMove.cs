@@ -154,7 +154,7 @@ public class PlayerMove : MonoBehaviour
                         fishingRod.SetActive(true);
                         playerAnim.SetBool("Fishing", true);
                         StartCoroutine(Splash());
-                        rodEndPos = new Vector3(transform.position.x, transform.position.y, 0) - new Vector3(0, 2.4f, 0);
+                        rodEndPos = new Vector3(transform.position.x, transform.position.y, 0) - new Vector3(0, 1.6f, 0);
                         currObj.GetComponent<FishingZone>().fishingController.StartFishing();
                         context = 6;
                     }

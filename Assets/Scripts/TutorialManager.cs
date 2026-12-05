@@ -9,7 +9,7 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI tutorialText;
     [SerializeField] private BattleManager bm;
     [SerializeField] private PlayerMove pm;
-    private int stage = 0;
+    private int stage = -1;
     void Start()
     {
         tutorialText.text = "This is your attack bar. Your vector is at the bottom, and my firewall is at the top.";
@@ -22,11 +22,11 @@ public class TutorialManager : MonoBehaviour
     }
     public void Advance()
     {
-        Debug.Log("hello");
+        Debug.Log(stage);
         switch(stage)
         {
             case 0:
-                tutorialText.text = "In order to win, your attack vector needs to break through my firewall.";
+                tutorialText.text = "In order to win, your attack vector needs to break through my firewall so you can access the kill script in my files.";
                 break;
             case 1:
                 tutorialText.text = "You can see your progress through your breach meter here.";
