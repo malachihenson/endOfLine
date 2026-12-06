@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class SettingsManager : MonoBehaviour
 {
-    // 0 = english, 1 = spanish (to do much later)
     public int language;
     public bool autoSprint;
     private string settingsPath;
     private SettingsObject settingsObject = new SettingsObject();
     [SerializeField] private ParticleSystem[] allParticles;
+    [SerializeField] private AudioSource[] sfxSources;
+    [SerializeField] private AudioSource musicSource;
     void Awake()
     {
         settingsPath = Application.persistentDataPath + "/settings.save";
@@ -22,6 +23,11 @@ public class SettingsManager : MonoBehaviour
                 allParticles[i].Stop();
             }
         }
+        for(int i=0; i<sfxSources.Length; i++)
+        {
+            sfxSources[i].volume = settingsObject.sfxVolume * settingsObject.masterVolume;
+        }
+        musicSource.volume = settingsObject.musicVolume * settingsObject.masterVolume;
     }
     void Start()
     {

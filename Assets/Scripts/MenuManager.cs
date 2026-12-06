@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 using System.IO;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
+
 public class MenuManager : MonoBehaviour
 {
     [SerializeField] private GameObject attrib;
@@ -13,6 +13,8 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject warning;
     [SerializeField] private GameObject settings;
     [SerializeField] private Animator mainAnim;
+    public AudioSource sfxSource;
+    public AudioSource musicSource;
     private int introStage = 0;
     private bool intro = true;
     void Start()
@@ -43,11 +45,14 @@ public class MenuManager : MonoBehaviour
     {
         if(File.Exists(Application.persistentDataPath + "/save1.save"))
         {
+            sfxSource.Play();
             StartCoroutine(LoadAnim());
         }
     }
     public void NewGame()
     {
+        musicSource.Stop();
+        sfxSource.Play();
         string json = JsonUtility.ToJson(new SaveObject
         {
             fileTime = 0,
@@ -70,10 +75,12 @@ public class MenuManager : MonoBehaviour
     }
     public void OpenSettings()
     {
+        sfxSource.Play();
         StartCoroutine(SettingsAnim());
     }
     public void ReturnToMenu()
     {
+        sfxSource.Play();
         settings.SetActive(false);
         mainAnim.ResetTrigger("FadeOut");
         main.SetActive(true);

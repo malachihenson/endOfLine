@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 
 public class EventManager : MonoBehaviour
@@ -11,6 +11,9 @@ public class EventManager : MonoBehaviour
     [SerializeField] private GameObject[] doorSwitches;
     [SerializeField] private Sprite switchOn;
     [SerializeField] private GameObject endWall;
+    [SerializeField] private Animator tendril;
+    [SerializeField] private SpriteRenderer guardian;
+    [SerializeField] private Sprite brokenSprite;
     private int[] gateStates = {0, 0, 0};
     void Start()
     {
@@ -55,10 +58,10 @@ public class EventManager : MonoBehaviour
                 tutorial.Activate(false);
                 break;
             case 2:
-                //evaporate anim
+                StartCoroutine(evaporate());
                 break;
             case 3:
-                //destroy sprite
+                guardian.sprite = brokenSprite;
                 break;
             case 4:
                 warden.gameObject.transform.localPosition = new Vector3(148.7f, 29.5f, 0);
@@ -114,11 +117,26 @@ public class EventManager : MonoBehaviour
                 break;
             case 11:
                 //old man destroy!
+                warden.GetComponent<Animator>().SetTrigger("Die");
+                StartCoroutine("die");
                 endWall.SetActive(false);
                 break;
         }
         if(!completedEvents.Contains(eventID)) {
             completedEvents.Add(eventID);
         }
+    }
+    IEnumerator evaporate()
+    {
+        yield return new WaitForSeconds(1.1f);
+        tendril.SetTrigger("Evaporate");
+        tendril.gameObject.GetComponent<NPCController>().Advance();
+        yield return new WaitForSeconds(0.5f);
+        //tendril.gameObject.SetActive(false);
+    }
+    IEnumerator die()
+    {
+        yield return new WaitForSeconds(2);
+        //warden.gameObject.SetActive(false);
     }
 }

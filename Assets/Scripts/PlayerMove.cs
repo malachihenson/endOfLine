@@ -168,6 +168,7 @@ public class PlayerMove : MonoBehaviour
                     {
                         dr.ToggleBox(true);
                         pi.SwitchCurrentActionMap("UI");
+                        context = 1;
                         dr.CustomRender("The door is locked.");
                     } else
                     {
@@ -208,9 +209,11 @@ public class PlayerMove : MonoBehaviour
         switch(context)
         {
             case 1:
+            Debug.Log(inRadius);
                 switch(inRadius)
                 {
                     case 1:
+                    
                         currNPC.Advance();
                         break;
                     case 2:
@@ -389,6 +392,7 @@ public class PlayerMove : MonoBehaviour
                 }
                 pi.SwitchCurrentActionMap("UI");
                 PrepareDBox();
+                context = 1;
                 currNPC.Activate(true);
             } else
             {

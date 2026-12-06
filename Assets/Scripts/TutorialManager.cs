@@ -9,6 +9,7 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI tutorialText;
     [SerializeField] private BattleManager bm;
     [SerializeField] private PlayerMove pm;
+    [SerializeField] private AudioSource sfxSource;
     private int stage = -1;
     void Start()
     {
@@ -23,6 +24,7 @@ public class TutorialManager : MonoBehaviour
     public void Advance()
     {
         Debug.Log(stage);
+        sfxSource.Play();
         switch(stage)
         {
             case 0:

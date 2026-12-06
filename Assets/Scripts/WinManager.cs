@@ -9,6 +9,7 @@ public class WinManager : MonoBehaviour
     [SerializeField] private GameObject winButton;
     [SerializeField] private TextAsset encounterTable;
     [SerializeField] private InventoryManager im;
+    [SerializeField] private AudioSource sfxSource;
     private string textToDisplay;
     private string itemString;
     private int minutes;
@@ -59,6 +60,10 @@ public class WinManager : MonoBehaviour
     {
         if(count < textToDisplay.Length)
         {
+            if(count % 2 == 0)
+            {
+                sfxSource.Play();
+            }
             statText.text += textToDisplay[count];
             count++;
         } else

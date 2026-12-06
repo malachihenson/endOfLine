@@ -57,6 +57,10 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private EncounterZone[] zones;
     [SerializeField] private Image opponent;
     [SerializeField] private Sprite[] opponentSprites;   
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip battleEnter;
+    [SerializeField] private AudioClip battleSelect;
+    [SerializeField] private AudioClip destroy;
     public int currentZone = -1;
     private bool accessEnabled;
     private bool selectedDifficulty = false;
@@ -77,7 +81,7 @@ public class BattleManager : MonoBehaviour
     private int currentChallenge = 0;
     private int prevChallengeID = -1;
     public int tokensEarned = 0;
-    private float pushLength = 2.5f;
+    private float pushLength = 3.5f;
     private float battleStartTime;
     private float battleEndTime;
     public float fullBattleTime;
@@ -168,6 +172,8 @@ public class BattleManager : MonoBehaviour
     }
     public void StartBattle(bool tutorial, int id)
     {
+        sfxSource.clip = battleEnter;
+        sfxSource.Play();
         accessEnabled = false;
         fileButton.sprite = closedSprite;
         currentBattleID = id;
@@ -300,6 +306,8 @@ public class BattleManager : MonoBehaviour
     }
     public void GoToFile(int fileId, bool reverse)
     {
+        sfxSource.clip = battleSelect;
+        sfxSource.Play();
         if(!reverse && fileId != -1)
         {
             currentPath.Add(fileId);
@@ -352,6 +360,8 @@ public class BattleManager : MonoBehaviour
     public void CloseFiles()
     {
         fileViewer.SetActive(false);
+        sfxSource.clip = battleSelect;
+        sfxSource.Play();
     }
     public void KillProcess()
     {
@@ -368,7 +378,7 @@ public class BattleManager : MonoBehaviour
         //reset all related values here
         defenseBricks = 7;
         headStart = 0;
-        AVSpeed = 50.0f;
+        AVSpeed = 60.0f;
         DVSpeed = currentEncounter.speed;
         defenseSpawner.chances.Clear();
         defenseSpawner.variants.Clear();
@@ -403,6 +413,8 @@ public class BattleManager : MonoBehaviour
     {
         if(tokens >= pushCost)
         {
+            sfxSource.clip = battleSelect;
+            sfxSource.Play();
             tokens -= pushCost;
             StartCoroutine(PushAttack());
             StartCoroutine(IncreaseCost(0));
@@ -413,6 +425,8 @@ public class BattleManager : MonoBehaviour
     {
         if(tokens >= buildCost)
         {
+            sfxSource.clip = battleSelect;
+            sfxSource.Play();
             tokens -= buildCost;
             defenseSpawner.SpawnBrick(1);
             StartCoroutine(IncreaseCost(1));
@@ -421,6 +435,8 @@ public class BattleManager : MonoBehaviour
     }
     public void SetDifficulty(int choice)
     {
+        sfxSource.clip = battleSelect;
+        sfxSource.Play();
         if(!selectedDifficulty)
         {
             selectedDifficulty = true;
@@ -571,6 +587,8 @@ public class BattleManager : MonoBehaviour
         DVController.EndGame();
         if(state == 1)
         {
+            sfxSource.clip = destroy;
+            sfxSource.Play();
             enemyAnim.ResetTrigger("Defeat");
             enemyAnim.SetTrigger("Defeat");
             StartCoroutine(WinGame());
@@ -608,6 +626,8 @@ public class BattleManager : MonoBehaviour
     }
     public void AcceptWin()
     {
+        sfxSource.clip = battleSelect;
+        sfxSource.Play();
         globalFade.SetActive(true);
         globalFade.GetComponent<Animator>().SetTrigger("Transition");
         StartCoroutine("WinTransition");
@@ -661,7 +681,7 @@ public class BattleManager : MonoBehaviour
     {
         if(accessEnabled)
         {
-            fileTime = 5.0f;
+            fileTime = 7.0f;
             timeActive = true;
             startTime = Time.time;
             currentPath.Clear();

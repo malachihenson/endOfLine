@@ -106,6 +106,7 @@ public class MenuSettings : MonoBehaviour
     }
     public void SaveSettings(bool exit)
     {
+        mm.sfxSource.Play();
         string json = JsonUtility.ToJson(currentSettings);
         File.WriteAllText(settingsPath, json);
         if(exit)
@@ -163,6 +164,8 @@ public class MenuSettings : MonoBehaviour
             QualitySettings.vSyncCount = 0;
         }
         menuParticles.SetActive(currentSettings.particles);
+        mm.musicSource.volume = currentSettings.musicVolume * currentSettings.masterVolume;
+        mm.sfxSource.volume = currentSettings.sfxVolume * currentSettings.masterVolume;
     }
     public class SettingsObject
     {

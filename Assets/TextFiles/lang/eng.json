@@ -1111,7 +1111,7 @@
         },
         {
             "name": "Area0Map",
-            "description": "A map of Area 0. Could be useful.",
+            "description": "A map of Area 0. Could be useful if it weren't completely blank. You've been scammed.",
             "type": 1,
             "id": 15,
             "price": 100

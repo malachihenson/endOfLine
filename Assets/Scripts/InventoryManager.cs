@@ -182,7 +182,7 @@ public class InventoryManager : MonoBehaviour
                         }
                     } else
                     {
-                        //view item
+                        selectorState = 0;
                     }
                 }
                 if(subSelectorPos == 1 || subSelectorPos == 2)
@@ -257,9 +257,6 @@ public class InventoryManager : MonoBehaviour
                         selectorPos = invCount - 1;
                         invSelector.GetComponent<RectTransform>().anchoredPosition = new Vector2(-11, 78 - (selectorPos * 12.5f));
                     }
-                } else
-                {
-                    //add text saying inventory full eventually
                 }
                 break;
             case 3:

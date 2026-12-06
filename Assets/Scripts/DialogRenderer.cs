@@ -13,6 +13,7 @@ public class DialogRenderer : MonoBehaviour
     [SerializeField] private TextAsset[] langFiles;
     [SerializeField] private GameObject dialogObject;
     [SerializeField] private GameObject nextIndicator;
+    [SerializeField] private AudioSource talk;
     private TextLines JsonLines;
     private string textToRender;
     private int currentChar = 0;
@@ -74,6 +75,10 @@ public class DialogRenderer : MonoBehaviour
             CancelInvoke();
         } else
         {
+            if(currentChar % 2 == 0 && textToRender[currentChar] != ' ')
+            {
+                talk.Play();
+            }
             dialogText.text += textToRender[currentChar];
             currentChar++;
         }
